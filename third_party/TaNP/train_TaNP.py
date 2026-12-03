@@ -16,6 +16,86 @@ from TaNP_training import training, load_training_checkpoint
 from utils import helper
 from eval import testing
 
+METRIC_NAMES = (
+    'precision5', 'ndcg5', 'map5',
+    'precision7', 'ndcg7', 'map7',
+    'precision10', 'ndcg10', 'map10',
+)
+LOG_HEADER = (
+    "# epoch\ttrain_loss\tprecision5\tNDCG5\tMAP5\tprecision7"
+    "\tNDCG7\tMAP7\tprecision10\tNDCG10\tMAP10"
+)
+
+
+def load_episode_dataset(data_dir, split, episode_dir):
+    split_dir = os.path.join(data_dir, split, episode_dir)
+    size = len([
+        name for name in os.listdir(split_dir)
+        if name.startswith('supp_x_') and name.endswith('.pkl')
+    ])
+    if size == 0:
+        raise RuntimeError('No episodes found in {}'.format(split_dir))
+
+    parts = ([], [], [], [])
+    names = ('supp_x', 'supp_y', 'query_x', 'query_y')
+    for idx in range(size):
+        for values, name in zip(parts, names):
+            path = os.path.join(split_dir, '{}_{}.pkl'.format(name, idx))
+            with open(path, 'rb') as stream:
+                values.append(pickle.load(stream))
+    return list(zip(*parts))
+
+
+def format_metrics_line(epoch, train_loss, metrics):
+    return (
+        "{}\t{:.6f}\t TOP-5 {:.4f}\t{:.4f}\t{:.4f}"
+        "\t TOP-7: {:.4f}\t{:.4f}\t{:.4f}"
+        "\t TOP-10: {:.4f}\t{:.4f}\t{:.4f}"
+    ).format(epoch, train_loss, *metrics)
+
+
+def write_selected_test_outputs(
+    trainer,
+    opt,
+    test_dataset,
+    selection,
+    model_filename,
+    repeats,
+):
+    samples = np.asarray([
+        testing(trainer, opt, test_dataset)
+        for _ in range(repeats)
+    ], dtype=float)
+    means = samples.mean(axis=0)
+    stds = samples.std(axis=0)
+    final_logger = helper.FileLogger(
+        opt["model_save_dir"] + '/' + opt['id'] + ".log",
+        header=LOG_HEADER,
+        append=False,
+    )
+    final_logger.log(format_metrics_line(
+        selection['best_epoch'],
+        selection['best_train_loss'],
+        means,
+    ))
+    test_metrics = {
+        'checkpoint': model_filename,
+        'selection_split': 'validation',
+        'selection_metric': selection['selection_metric'],
+        'selected_epoch': selection['best_epoch'],
+        'selection_value': selection['best_value'],
+        'evaluation_repeats': repeats,
+        'mean': dict(zip(METRIC_NAMES, means.tolist())),
+        'std': dict(zip(METRIC_NAMES, stds.tolist())),
+    }
+    with open(
+        opt["model_save_dir"] + '/' + opt['id'] + ".test_metrics.json",
+        'w',
+        encoding='utf-8',
+    ) as stream:
+        json.dump(test_metrics, stream, indent=2)
+
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--data_dir', type=str, default='data/lastfm_20')#1
 parser.add_argument('--model_save_dir', type=str, default='save_model_dir')#1
@@ -78,7 +158,18 @@ parser.add_argument('--checkpoint_every', type=int, default=10,
                     help='Save a resumable checkpoint every N epochs; 0 disables it.')
 parser.add_argument('--resume', action='store_true',
                     help='Continue from <id>.checkpoint.pt when it exists.')
+parser.add_argument('--evaluation_split', choices=('test', 'validation'), default='test',
+                    help='Split evaluated after every epoch. Use validation for model selection.')
+parser.add_argument('--selection_metric', choices=METRIC_NAMES, default='ndcg10',
+                    help='Validation metric used to select the final checkpoint.')
+parser.add_argument('--final_eval_repeats', type=int, default=1,
+                    help='Repeated stochastic test evaluations of the selected checkpoint.')
 args = parser.parse_args()
+
+if args.final_eval_repeats < 1:
+    raise ValueError('--final_eval_repeats must be positive.')
+if args.evaluation_split == 'validation' and not args.save:
+    raise ValueError('Validation selection requires --save 1.')
 
 def seed_everything(seed=1023):
     random.seed(seed)
@@ -107,6 +198,11 @@ opt = vars(args)
 helper.print_config(opt)
 helper.ensure_dir(opt["model_save_dir"], verbose=True)
 model_filename = "{}/{}.pt".format(opt['model_save_dir'], opt["id"])
+best_model_filename = "{}/{}.best.pt".format(opt['model_save_dir'], opt["id"])
+final_model_filename = "{}/{}.final.pt".format(opt['model_save_dir'], opt["id"])
+selection_state_filename = "{}/{}.selection.json".format(
+    opt['model_save_dir'], opt["id"]
+)
 checkpoint_filename = "{}/{}.checkpoint.pt".format(
     opt['model_save_dir'], opt["id"]
 )
@@ -124,9 +220,11 @@ preserve_log = resume_available or os.path.exists(model_filename)
 # save model config
 helper.save_config(opt, opt["model_save_dir"] + "/" +opt["id"] + '.config', verbose=True)
 # record training log
-file_logger = helper.FileLogger(opt["model_save_dir"] + '/' + opt['id'] + ".log",
-                                header="# epoch\ttrain_loss\tprecision5\tNDCG5\tMAP5\tprecision7"
-                                       "\tNDCG7\tMAP7\tprecision10\tNDCG10\tMAP10",
+progress_log_filename = opt["model_save_dir"] + '/' + opt['id'] + (
+    ".validation.log" if args.evaluation_split == 'validation' else ".log"
+)
+file_logger = helper.FileLogger(progress_log_filename,
+                                header=LOG_HEADER,
                                 append=preserve_log)
 
 preprocess = Preprocess(opt)
@@ -140,41 +238,14 @@ trainer = Trainer(opt)
 if opt['use_cuda']:
     trainer.cuda()
 
-# /4 since sup_x, sup_y, query_x, query_y
 episode_dir = preprocess.episode_dir
-training_set_size = int(len([name for name in os.listdir("{}/{}/{}".format(opt["data_dir"], "training", episode_dir))
-                         if name.startswith('supp_x_') and name.endswith('.pkl')]))
-supp_xs_s = []
-supp_ys_s = []
-query_xs_s = []
-query_ys_s = []
-for idx in range(training_set_size):
-    supp_xs_s.append(pickle.load(open("{}/{}/{}/supp_x_{}.pkl".format(opt["data_dir"], "training", episode_dir, idx), "rb")))
-    supp_ys_s.append(pickle.load(open("{}/{}/{}/supp_y_{}.pkl".format(opt["data_dir"], "training", episode_dir, idx), "rb")))
-    query_xs_s.append(pickle.load(open("{}/{}/{}/query_x_{}.pkl".format(opt["data_dir"], "training", episode_dir, idx), "rb")))
-    query_ys_s.append(pickle.load(open("{}/{}/{}/query_y_{}.pkl".format(opt["data_dir"], "training", episode_dir, idx), "rb")))
-train_dataset = list(zip(supp_xs_s, supp_ys_s, query_xs_s, query_ys_s))
-
-del (supp_xs_s, supp_ys_s, query_xs_s, query_ys_s)
-
-testing_set_size = int(len([name for name in os.listdir("{}/{}/{}".format(opt["data_dir"], "testing", episode_dir))
-                        if name.startswith('supp_x_') and name.endswith('.pkl')]))
-supp_xs_s = []
-supp_ys_s = []
-query_xs_s = []
-query_ys_s = []
-for idx in range(testing_set_size):
-    supp_xs_s.append(
-        pickle.load(open("{}/{}/{}/supp_x_{}.pkl".format(opt["data_dir"], "testing", episode_dir, idx), "rb")))
-    supp_ys_s.append(
-        pickle.load(open("{}/{}/{}/supp_y_{}.pkl".format(opt["data_dir"], "testing", episode_dir, idx), "rb")))
-    query_xs_s.append(
-        pickle.load(open("{}/{}/{}/query_x_{}.pkl".format(opt["data_dir"], "testing", episode_dir, idx), "rb")))
-    query_ys_s.append(
-        pickle.load(open("{}/{}/{}/query_y_{}.pkl".format(opt["data_dir"], "testing", episode_dir, idx), "rb")))
-test_dataset = list(zip(supp_xs_s, supp_ys_s, query_xs_s, query_ys_s))
-
-del (supp_xs_s, supp_ys_s, query_xs_s, query_ys_s)
+train_dataset = load_episode_dataset(opt["data_dir"], "training", episode_dir)
+test_dataset = load_episode_dataset(opt["data_dir"], "testing", episode_dir)
+validation_dataset = None
+if args.evaluation_split == 'validation':
+    validation_dataset = load_episode_dataset(
+        opt["data_dir"], "validation", episode_dir
+    )
 
 print("# epoch\ttrain_loss\tprecision5\tNDCG5\tMAP5\tprecision7\tNDCG7\tMAP7\tprecision10\tNDCG10\tMAP10")
 
@@ -188,11 +259,65 @@ if not os.path.exists(model_filename):
         print("Resume training from epoch {}...".format(start_epoch))
     else:
         print("Start training...")
-    training(trainer, opt, train_dataset, test_dataset, batch_size=opt['batch_size'], num_epoch=opt['num_epoch'],
-            model_save=opt["save"], model_filename=model_filename, logger=file_logger,
-            start_epoch=start_epoch, sample_order=sample_order,
-            checkpoint_filename=checkpoint_filename,
-            checkpoint_every=opt['checkpoint_every'])
+    selection = training(
+        trainer,
+        opt,
+        train_dataset,
+        test_dataset,
+        batch_size=opt['batch_size'],
+        num_epoch=opt['num_epoch'],
+        model_save=opt["save"],
+        model_filename=model_filename,
+        logger=file_logger,
+        start_epoch=start_epoch,
+        sample_order=sample_order,
+        checkpoint_filename=checkpoint_filename,
+        checkpoint_every=opt['checkpoint_every'],
+        evaluation_dataset=(
+            validation_dataset
+            if args.evaluation_split == 'validation'
+            else test_dataset
+        ),
+        selection_metric=args.selection_metric,
+        best_model_filename=(
+            best_model_filename
+            if args.evaluation_split == 'validation'
+            else None
+        ),
+        selection_state_filename=(
+            selection_state_filename
+            if args.evaluation_split == 'validation'
+            else None
+        ),
+        final_model_filename=(
+            final_model_filename
+            if args.evaluation_split == 'validation'
+            else None
+        ),
+    )
+
+    if args.evaluation_split == 'validation':
+        try:
+            selected_state_dict = torch.load(
+                best_model_filename,
+                map_location=next(trainer.parameters()).device,
+                weights_only=True,
+            )
+        except TypeError:
+            selected_state_dict = torch.load(
+                best_model_filename,
+                map_location=next(trainer.parameters()).device,
+            )
+        trainer.load_state_dict(selected_state_dict)
+        torch.save(trainer.state_dict(), model_filename)
+        write_selected_test_outputs(
+            trainer,
+            opt,
+            test_dataset,
+            selection,
+            model_filename,
+            args.final_eval_repeats,
+        )
 
 else:
     print("Load pre-trained model...")
@@ -210,4 +335,31 @@ else:
             map_location=next(trainer.parameters()).device,
         )
     trainer.load_state_dict(trained_state_dict)
+    if args.evaluation_split == 'validation':
+        final_log_filename = (
+            opt["model_save_dir"] + '/' + opt['id'] + ".log"
+        )
+        test_metrics_filename = (
+            opt["model_save_dir"] + '/' + opt['id'] + ".test_metrics.json"
+        )
+        if not (
+            os.path.exists(final_log_filename)
+            and os.path.exists(test_metrics_filename)
+        ):
+            with open(selection_state_filename, encoding='utf-8') as stream:
+                saved_selection = json.load(stream)
+            selection = {
+                'best_epoch': saved_selection['best_epoch'],
+                'best_value': saved_selection['best_value'],
+                'best_train_loss': saved_selection['best_train_loss'],
+                'selection_metric': saved_selection['selection_metric'],
+            }
+            write_selected_test_outputs(
+                trainer,
+                opt,
+                test_dataset,
+                selection,
+                model_filename,
+                args.final_eval_repeats,
+            )
 

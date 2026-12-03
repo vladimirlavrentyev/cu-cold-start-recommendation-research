@@ -82,6 +82,18 @@ def run_one(config: ExperimentConfig, args: argparse.Namespace) -> Path:
         results_dir=config.results_dir,
         figures_dir=config.figures_dir,
     )
+    validation_log_path = (
+        config.output_dir
+        / config.run_name
+        / f"{config.run_name}.validation.log"
+    )
+    if validation_log_path.exists():
+        build_outputs(
+            log_path=validation_log_path,
+            run_name=f"{config.run_name}_validation",
+            results_dir=config.results_dir,
+            figures_dir=config.figures_dir,
+        )
     return log_path
 
 

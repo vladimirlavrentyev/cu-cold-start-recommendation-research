@@ -1,9 +1,17 @@
 import os
+import json
 import torch
 import pickle
 import random
 import numpy as np
 from eval import testing
+
+
+METRIC_NAMES = (
+    'precision5', 'ndcg5', 'map5',
+    'precision7', 'ndcg7', 'map7',
+    'precision10', 'ndcg10', 'map10',
+)
 
 
 def _torch_load(path, map_location):
@@ -64,12 +72,34 @@ def training(
     sample_order=None,
     checkpoint_filename=None,
     checkpoint_every=0,
+    evaluation_dataset=None,
+    selection_metric='ndcg10',
+    best_model_filename=None,
+    selection_state_filename=None,
+    final_model_filename=None,
 ):
     training_set_size = len(train_dataset)
     if sample_order is None:
         sample_order = list(range(training_set_size))
     if len(sample_order) != training_set_size:
         raise ValueError('Checkpoint sample order does not match the training set.')
+
+    if evaluation_dataset is None:
+        evaluation_dataset = test_dataset
+    if selection_metric not in METRIC_NAMES:
+        raise ValueError('Unknown selection metric: {}'.format(selection_metric))
+
+    best_epoch = None
+    best_value = float('-inf')
+    best_train_loss = float('nan')
+    if selection_state_filename and os.path.exists(selection_state_filename):
+        with open(selection_state_filename, encoding='utf-8') as stream:
+            selection_state = json.load(stream)
+        best_epoch = selection_state.get('best_epoch')
+        best_value = float(selection_state.get('best_value', best_value))
+        best_train_loss = float(
+            selection_state.get('best_train_loss', best_train_loss)
+        )
 
     for epoch in range(start_epoch, num_epoch):
         random.shuffle(sample_order)
@@ -90,11 +120,32 @@ def training(
             train_loss, batch_C_distribs = trainer.global_update(supp_xs, supp_ys, query_xs, query_ys)
             all_C_distribs.append(batch_C_distribs)
 
-        P5, NDCG5, MAP5, P7, NDCG7, MAP7, P10, NDCG10, MAP10 = testing(trainer, opt, test_dataset)
+        metrics = testing(trainer, opt, evaluation_dataset)
+        P5, NDCG5, MAP5, P7, NDCG7, MAP7, P10, NDCG10, MAP10 = metrics
         logger.log(
             "{}\t{:.6f}\t TOP-5 {:.4f}\t{:.4f}\t{:.4f}\t TOP-7: {:.4f}\t{:.4f}\t{:.4f}"
             "\t TOP-10: {:.4f}\t{:.4f}\t{:.4f}".
                 format(epoch, train_loss, P5, NDCG5, MAP5, P7, NDCG7, MAP7, P10, NDCG10, MAP10))
+        if best_model_filename:
+            metric_values = dict(zip(METRIC_NAMES, metrics))
+            current_value = float(metric_values[selection_metric])
+            if current_value > best_value:
+                best_epoch = epoch
+                best_value = current_value
+                best_train_loss = float(train_loss)
+                torch.save(trainer.state_dict(), best_model_filename)
+                if selection_state_filename:
+                    with open(selection_state_filename, 'w', encoding='utf-8') as stream:
+                        json.dump(
+                            {
+                                'selection_metric': selection_metric,
+                                'best_epoch': best_epoch,
+                                'best_value': best_value,
+                                'best_train_loss': best_train_loss,
+                            },
+                            stream,
+                            indent=2,
+                        )
         if epoch == (num_epoch-1):
             attention_filename = os.path.join(
                 os.path.dirname(model_filename), 'output_att.pkl'
@@ -113,4 +164,18 @@ def training(
             )
 
     if model_save:
-        torch.save(trainer.state_dict(), model_filename)
+        if best_model_filename:
+            if not os.path.exists(best_model_filename):
+                torch.save(trainer.state_dict(), best_model_filename)
+                best_epoch = num_epoch - 1
+            if final_model_filename:
+                torch.save(trainer.state_dict(), final_model_filename)
+        else:
+            torch.save(trainer.state_dict(), model_filename)
+
+    return {
+        'best_epoch': best_epoch,
+        'best_value': best_value,
+        'best_train_loss': best_train_loss,
+        'selection_metric': selection_metric,
+    }

@@ -114,6 +114,17 @@ sampling недоступны, поэтому `scripts/prepare_datasets.py` со
 использует реконструированную выборку и поэтому не сравнивается напрямую с
 опубликованным числом статьи.
 
+### Повторение настроек статьи на LastFM
+
+Отдельная конфигурация
+`configs/tanp_gating_film_article_lastfm.json` использует 150 эпох,
+`lr=5e-5`, embeddings размерности 32, `lambda=0.1` и 20 центроидов.
+Checkpoint выбирается по `NDCG@10` на validation, после чего test оценивается
+10 раз для учёта стохастического латентного представления. Готовый запуск для
+Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, подробный
+протокол — в `docs/article_aligned_reproduction.md`. Исходный baseline и его
+артефакты этот эксперимент не изменяет.
+
 ## Структура
 
 ```text
