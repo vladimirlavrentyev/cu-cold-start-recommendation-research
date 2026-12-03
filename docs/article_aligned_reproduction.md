@@ -50,3 +50,29 @@ python run_experiment.py --config configs/tanp_gating_film_article_lastfm.json -
 
 Текущие baseline-модели и конфигурация
 `configs/tanp_gating_film_colab.json` не изменяются.
+
+## Оценка последней эпохи без переобучения
+
+Чтобы проверить, использовали ли авторы последнюю эпоху вместо лучшего
+validation-checkpoint, можно отдельно оценить сохранённый `*.final.pt`:
+
+```bash
+python evaluate_checkpoint.py --run-dir /path/to/run --checkpoint /path/to/run/run_name.final.pt --data-dir third_party/TaNP/data/lastfm_20 --repeats 10 --device cuda
+```
+
+Обновлённый `notebooks/tanp_article_lastfm_colab.ipynb` выполняет эту команду
+в последней ячейке и сохраняет `*.final_test_metrics.json` рядом с моделью.
+
+## Контролируемые запуски
+
+Конфигурация `configs/tanp_gating_film_lastfm_controlled_suite.json`
+последовательно проверяет:
+
+1. параметры публичного `train.sh`, но 150 эпох и выбор по validation;
+2. тот же протокол с `lr=5e-5`;
+3. тот же протокол с `lr=5e-5`, `lambda=0.1` и 20 центроидами.
+
+Во всех трёх случаях выходная размерность embedding остаётся равной 16. Поэтому
+сравнение третьего запуска с article-aligned экспериментом отдельно показывает
+эффект перехода от 16 к 32. Для запуска предназначен ноутбук
+`notebooks/tanp_lastfm_controlled_colab.ipynb`.

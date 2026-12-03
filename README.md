@@ -125,6 +125,11 @@ Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, по
 протокол — в `docs/article_aligned_reproduction.md`. Исходный baseline и его
 артефакты этот эксперимент не изменяет.
 
+Последняя ячейка article-aligned ноутбука отдельно оценивает модель эпохи 149
+через `evaluate_checkpoint.py`. Следующая серия из трёх контролируемых запусков
+находится в `notebooks/tanp_lastfm_controlled_colab.ipynb`; она последовательно
+проверяет влияние числа эпох, learning rate и параметров кластеризации.
+
 ## Структура
 
 ```text

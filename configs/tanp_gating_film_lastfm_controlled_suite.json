@@ -1,0 +1,68 @@
+{
+  "suite_name": "tanp_gating_film_lastfm_controlled_seed2020",
+  "common": {
+    "output_dir": "artifacts/runs",
+    "results_dir": "results",
+    "figures_dir": "paper/figures",
+    "device": "cuda",
+    "parameters": {
+      "decoder": "gating_film",
+      "episode_format": "ids",
+      "save": 1,
+      "seed": 2020,
+      "first_embedding_dim": 32,
+      "second_embedding_dim": 16,
+      "z1_dim": 32,
+      "z2_dim": 32,
+      "z_dim": 32,
+      "enc_h1_dim": 32,
+      "enc_h2_dim": 16,
+      "taskenc_h1_dim": 32,
+      "taskenc_h2_dim": 32,
+      "taskenc_final_dim": 16,
+      "clusters_k": 10,
+      "temperature": 1.0,
+      "lambda": 1.0,
+      "dec_h1_dim": 32,
+      "dec_h2_dim": 32,
+      "dec_h3_dim": 16,
+      "dropout_rate": 0,
+      "lr": 0.0001,
+      "optim": "adam",
+      "num_epoch": 150,
+      "checkpoint_every": 5,
+      "batch_size": 32,
+      "train_ratio": 0.7,
+      "valid_ratio": 0.1,
+      "support_size": 20,
+      "query_size": 10,
+      "max_len": 200,
+      "context_min": 20,
+      "evaluation_split": "validation",
+      "selection_metric": "ndcg10",
+      "final_eval_repeats": 10
+    }
+  },
+  "datasets": [
+    {
+      "run_name": "tanp_lastfm_control_150_seed2020",
+      "data_dir": "third_party/TaNP/data/lastfm_20"
+    },
+    {
+      "run_name": "tanp_lastfm_control_lr5e5_seed2020",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {
+        "lr": 0.00005
+      }
+    },
+    {
+      "run_name": "tanp_lastfm_control_lr5e5_cluster_seed2020",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {
+        "lr": 0.00005,
+        "clusters_k": 20,
+        "lambda": 0.1
+      }
+    }
+  ]
+}
