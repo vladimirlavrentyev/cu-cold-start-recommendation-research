@@ -63,6 +63,38 @@
         "clusters_k": 20,
         "lambda": 0.1
       }
+    },
+    {
+      "run_name": "tanp_lastfm_control_150_seed2021",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {"seed": 2021}
+    },
+    {
+      "run_name": "tanp_lastfm_control_150_seed2022",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {"seed": 2022}
+    },
+    {
+      "run_name": "tanp_lastfm_article_aligned_seed2021",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {
+        "seed": 2021,
+        "lr": 0.00005,
+        "clusters_k": 20,
+        "lambda": 0.1,
+        "second_embedding_dim": 32
+      }
+    },
+    {
+      "run_name": "tanp_lastfm_article_aligned_seed2022",
+      "data_dir": "third_party/TaNP/data/lastfm_20",
+      "parameters": {
+        "seed": 2022,
+        "lr": 0.00005,
+        "clusters_k": 20,
+        "lambda": 0.1,
+        "second_embedding_dim": 32
+      }
     }
   ]
 }
