@@ -1,0 +1,33 @@
+{
+  "base_config": "configs/tanp_gating_film_article_lastfm.json",
+  "existing_run": "tanp_gating_film_article_lastfm_seed2020",
+  "selection_metric": "ndcg10",
+  "candidates": [
+    {
+      "run_name": "tanp_lastfm_article_medium_seed2020",
+      "parameters": {
+        "enc_h1_dim": 64,
+        "enc_h2_dim": 32,
+        "taskenc_h1_dim": 64,
+        "taskenc_h2_dim": 32,
+        "taskenc_final_dim": 32,
+        "dec_h1_dim": 64,
+        "dec_h2_dim": 64,
+        "dec_h3_dim": 32
+      }
+    },
+    {
+      "run_name": "tanp_lastfm_article_wide_seed2020",
+      "parameters": {
+        "enc_h1_dim": 64,
+        "enc_h2_dim": 64,
+        "taskenc_h1_dim": 128,
+        "taskenc_h2_dim": 64,
+        "taskenc_final_dim": 64,
+        "dec_h1_dim": 128,
+        "dec_h2_dim": 128,
+        "dec_h3_dim": 128
+      }
+    }
+  ]
+}

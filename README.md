@@ -128,10 +128,14 @@ Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, по
 Сверка формул метрик и правила выбора эпохи с исходным кодом авторов:
 `docs/lastfm_metric_protocol_audit.md`.
 
+Поиск размеров скрытых слоёв на авторском сплите LastFM (три заранее
+зафиксированных кандидата, два новых обучения, выбор только по validation):
+`docs/lastfm_hidden_sweep.md` и `notebooks/tanp_lastfm_hidden_sweep_colab.ipynb`.
+
 Последняя ячейка article-aligned ноутбука отдельно оценивает модель эпохи 149
-через `evaluate_checkpoint.py`. Следующая серия из трёх контролируемых запусков
-находится в `notebooks/tanp_lastfm_controlled_colab.ipynb`; она последовательно
-проверяет влияние числа эпох, learning rate и параметров кластеризации.
+через `evaluate_checkpoint.py`. Серия контролируемых запусков и повторов с
+другими seed находится в `notebooks/tanp_lastfm_controlled_colab.ipynb`;
+она проверяет влияние числа эпох, learning rate и параметров кластеризации.
 
 ## Структура
 

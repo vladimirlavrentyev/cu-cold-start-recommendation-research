@@ -164,12 +164,16 @@ parser.add_argument('--selection_metric', choices=METRIC_NAMES, default='ndcg10'
                     help='Validation metric used to select the final checkpoint.')
 parser.add_argument('--final_eval_repeats', type=int, default=1,
                     help='Repeated stochastic test evaluations of the selected checkpoint.')
+parser.add_argument('--defer_test', action='store_true',
+                    help='Select and save a validation checkpoint without evaluating test.')
 args = parser.parse_args()
 
 if args.final_eval_repeats < 1:
     raise ValueError('--final_eval_repeats must be positive.')
 if args.evaluation_split == 'validation' and not args.save:
     raise ValueError('Validation selection requires --save 1.')
+if args.defer_test and args.evaluation_split != 'validation':
+    raise ValueError('--defer_test requires --evaluation_split validation.')
 
 def seed_everything(seed=1023):
     random.seed(seed)
@@ -310,14 +314,15 @@ if not os.path.exists(model_filename):
             )
         trainer.load_state_dict(selected_state_dict)
         torch.save(trainer.state_dict(), model_filename)
-        write_selected_test_outputs(
-            trainer,
-            opt,
-            test_dataset,
-            selection,
-            model_filename,
-            args.final_eval_repeats,
-        )
+        if not args.defer_test:
+            write_selected_test_outputs(
+                trainer,
+                opt,
+                test_dataset,
+                selection,
+                model_filename,
+                args.final_eval_repeats,
+            )
 
 else:
     print("Load pre-trained model...")
@@ -342,7 +347,7 @@ else:
         test_metrics_filename = (
             opt["model_save_dir"] + '/' + opt['id'] + ".test_metrics.json"
         )
-        if not (
+        if not args.defer_test and not (
             os.path.exists(final_log_filename)
             and os.path.exists(test_metrics_filename)
         ):

@@ -85,7 +85,7 @@ class ArticleAlignedConfigTest(TestCase):
             ).read_text(encoding="utf-8")
         )
         common = suite["common"]["parameters"]
-        first, second, third = suite["datasets"]
+        first, second, third = suite["datasets"][:3]
 
         self.assertEqual(common["num_epoch"], 150)
         self.assertEqual(common["lr"], 1e-4)
