@@ -156,6 +156,13 @@ validation находится в `notebooks/tanp_article_movielens_colab.ipynb`.
 и прежним baseline на 100 эпох; конфигурация —
 `configs/tanp_gating_film_article_movielens.json`.
 
+Для проверки неоднозначностей статьи и кода по MovieLens-1M подготовлен
+`notebooks/tanp_movielens_embedding_history_colab.ipynb`: четыре варианта
+итоговой размерности embedding (16/32) и минимальной длины истории (30/40).
+Общие пользователи сохраняют одинаковые support/query эпизоды, модели
+обучаются отдельно; пороги истории меняют состав теста и поэтому
+сопоставляются со статьёй только как диагностические протоколы.
+
 ## Структура
 
 ```text
