@@ -36,7 +36,7 @@ def main() -> None:
         ax.set_yticks(positions, labels)
         ax.grid(axis="x", alpha=.2)
         ax.legend(frameon=False)
-        ax.set_xlim(min(values + [paper]) - 4, max(values + [paper]) + 2)
+        ax.set_xlim(0, 100)
     axes[0].invert_yaxis()
     axes[1].tick_params(labelleft=False)
     figure.suptitle("TaNP LastFM: заранее заданные варианты, один split и seed 2020")
