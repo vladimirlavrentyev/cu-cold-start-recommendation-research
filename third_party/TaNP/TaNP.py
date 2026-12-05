@@ -115,6 +115,9 @@ class Trainer(torch.nn.Module):
         self.use_cuda = config['use_cuda']
         self.np = NP(self.opt)
         self._lambda = config['lambda']
+        self.prediction_loss = config.get('prediction_loss', 'mse')
+        if self.prediction_loss not in ('mse', 'bce_logits'):
+            raise ValueError('Unknown prediction loss: {}'.format(self.prediction_loss))
         self.optimizer = torch.optim.Adam(self.np.parameters(), lr=config['lr'])
 
     # our kl divergence
@@ -135,7 +138,12 @@ class Trainer(torch.nn.Module):
 
     def loss(self, p_y_pred, y_target, mu_target, sigma_target, mu_context, sigma_context):
         #print('p_y_pred size is ', p_y_pred.size())
-        regression_loss = F.mse_loss(p_y_pred, y_target.view(-1, 1))
+        if self.prediction_loss == 'bce_logits':
+            regression_loss = F.binary_cross_entropy_with_logits(
+                p_y_pred, y_target.view(-1, 1)
+            )
+        else:
+            regression_loss = F.mse_loss(p_y_pred, y_target.view(-1, 1))
         #print('regession loss size is ', regression_loss.size())
         # kl divergence between target and context
         #print('regession_loss is ', regression_loss.item())
@@ -232,7 +240,12 @@ class Trainer(torch.nn.Module):
             #(interation_size, y_dim)
             #query_set_y_pred = query_set_y_pred.loc.detach()
             #print('test_y_pred size is ', query_set_y_pred.size())
-            loss_q = F.mse_loss(query_set_y_pred, query_set_ys[i].view(-1, 1))
+            if self.prediction_loss == 'bce_logits':
+                loss_q = F.binary_cross_entropy_with_logits(
+                    query_set_y_pred, query_set_ys[i].view(-1, 1)
+                )
+            else:
+                loss_q = F.mse_loss(query_set_y_pred, query_set_ys[i].view(-1, 1))
             losses_q.append(loss_q)
         losses_q = torch.stack(losses_q).mean(0)
         output_list, recommendation_list = query_set_y_pred.view(-1).sort(descending=True)

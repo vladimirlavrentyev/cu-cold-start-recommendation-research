@@ -102,6 +102,8 @@ parser.add_argument('--model_save_dir', type=str, default='save_model_dir')#1
 parser.add_argument('--id', type=str, default='1', help='used for save hyper-parameters.')#1
 parser.add_argument('--decoder', choices=('film', 'gating_film'), default='film',
                     help='Task modulation decoder used by TaNP.')
+parser.add_argument('--prediction_loss', choices=('mse', 'bce_logits'), default='mse',
+                    help='Prediction loss; bce_logits matches Eq. (18) for implicit feedback.')
 parser.add_argument('--episode_format', choices=('dense', 'ids'), default='dense',
                     help='Store dense one-hot inputs or compact item/user ids.')
 
