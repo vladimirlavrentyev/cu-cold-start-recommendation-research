@@ -150,6 +150,12 @@ Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, по
 checkpoint с Google Drive используются повторно при наличии. Таблица и график
 обновляются в отдельном каталоге Drive по мере завершения запусков.
 
+Отдельный запуск на MovieLens-1M с 150 эпохами и выбором checkpoint по
+validation находится в `notebooks/tanp_article_movielens_colab.ipynb`. Он
+сохраняет модель на Google Drive и сравнивает все девять test-метрик со статьёй
+и прежним baseline на 100 эпох; конфигурация —
+`configs/tanp_gating_film_article_movielens.json`.
+
 ## Структура
 
 ```text
