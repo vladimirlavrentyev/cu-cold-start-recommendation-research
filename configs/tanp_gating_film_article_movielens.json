@@ -40,7 +40,7 @@
     "context_min": 20,
     "evaluation_split": "validation",
     "selection_metric": "ndcg10",
-    "final_eval_repeats": 10,
+    "final_eval_repeats": 1,
     "prediction_loss": "mse",
     "cluster_distance": "l2",
     "group_representation": "sum",
