@@ -61,6 +61,12 @@ def run_one(config: ExperimentConfig, args: argparse.Namespace) -> Path:
     log_path = config.output_dir / config.run_name / f"{config.run_name}.log"
     checkpoint_path = config.output_dir / config.run_name / f"{config.run_name}.pt"
     completed_run_exists = log_path.exists() and checkpoint_path.exists()
+    if config.parameters.get("evaluation_split") == "validation" and not config.parameters.get("defer_test"):
+        run_dir = config.output_dir / config.run_name
+        completed_run_exists = completed_run_exists and all(
+            (run_dir / f"{config.run_name}.{suffix}").exists()
+            for suffix in ("selection.json", "test_metrics.json")
+        )
     reuse_log = args.plots_only or (args.skip_existing and completed_run_exists)
     if reuse_log:
         if not log_path.exists():

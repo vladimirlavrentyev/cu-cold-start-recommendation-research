@@ -1,0 +1,98 @@
+{
+  "base_config": "configs/tanp_gating_film_article_lastfm.json",
+  "selection_metric": "ndcg10",
+  "variants": [
+    {
+      "key": "code_mse",
+      "label": "Код: MSE",
+      "run_name": "tanp_gating_film_article_lastfm_seed2020",
+      "parameters": {
+        "prediction_loss": "mse"
+      }
+    },
+    {
+      "key": "code_bce",
+      "label": "BCE",
+      "run_name": "tanp_gating_film_lastfm_bce_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits"
+      }
+    },
+    {
+      "key": "squared_distance",
+      "label": "BCE + квадрат расстояния",
+      "run_name": "tanp_lastfm_bce_squared_l2_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "cluster_distance": "squared_l2"
+      }
+    },
+    {
+      "key": "projected_group",
+      "label": "BCE + преобразование группы",
+      "run_name": "tanp_lastfm_bce_group_projection_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "group_representation": "linear_sigmoid"
+      }
+    },
+    {
+      "key": "fixed_episode",
+      "label": "BCE + support/query",
+      "run_name": "tanp_lastfm_bce_episode_split_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "training_split": "episode"
+      }
+    },
+    {
+      "key": "article_combined",
+      "label": "Все три изменения",
+      "run_name": "tanp_lastfm_bce_article_combined_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "cluster_distance": "squared_l2",
+        "group_representation": "linear_sigmoid",
+        "training_split": "episode"
+      }
+    },
+    {
+      "key": "article_medium",
+      "label": "Все изменения + средняя сеть",
+      "run_name": "tanp_lastfm_bce_article_medium_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "cluster_distance": "squared_l2",
+        "group_representation": "linear_sigmoid",
+        "training_split": "episode",
+        "enc_h1_dim": 64,
+        "enc_h2_dim": 32,
+        "taskenc_h1_dim": 64,
+        "taskenc_h2_dim": 32,
+        "taskenc_final_dim": 32,
+        "dec_h1_dim": 64,
+        "dec_h2_dim": 64,
+        "dec_h3_dim": 32
+      }
+    },
+    {
+      "key": "article_wide",
+      "label": "Все изменения + широкая сеть",
+      "run_name": "tanp_lastfm_bce_article_wide_seed2020",
+      "parameters": {
+        "prediction_loss": "bce_logits",
+        "cluster_distance": "squared_l2",
+        "group_representation": "linear_sigmoid",
+        "training_split": "episode",
+        "enc_h1_dim": 64,
+        "enc_h2_dim": 64,
+        "taskenc_h1_dim": 128,
+        "taskenc_h2_dim": 64,
+        "taskenc_final_dim": 64,
+        "dec_h1_dim": 128,
+        "dec_h2_dim": 128,
+        "dec_h3_dim": 128
+      }
+    }
+  ]
+}

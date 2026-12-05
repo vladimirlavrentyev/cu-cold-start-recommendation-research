@@ -43,7 +43,11 @@ class NP(nn.Module):
         # This encoder is used to generated r actually, it is a deterministic encoder in ANP.
         self.xy_to_task = TaskEncoder(self.x_dim, self.y_dim, self.taskenc_h1_dim, self.taskenc_h2_dim, self.taskenc_final_dim,
                                       self.dropout_rate)
-        self.memoryunit = MemoryUnit(self.clusters_k, self.taskenc_final_dim, self.temperture)
+        self.memoryunit = MemoryUnit(
+            self.clusters_k, self.taskenc_final_dim, self.temperture,
+            distance_mode=config.get("cluster_distance", "l2"),
+            group_representation=config.get("group_representation", "sum"),
+        )
         decoder_class = {
             'film': Decoder,
             'gating_film': Gating_Decoder,
@@ -116,6 +120,9 @@ class Trainer(torch.nn.Module):
         self.np = NP(self.opt)
         self._lambda = config['lambda']
         self.prediction_loss = config.get('prediction_loss', 'mse')
+        self.training_split = config.get('training_split', 'random')
+        if self.training_split not in ('random', 'episode'):
+            raise ValueError('Unknown training split: {}'.format(self.training_split))
         if self.prediction_loss not in ('mse', 'bce_logits'):
             raise ValueError('Unknown prediction loss: {}'.format(self.prediction_loss))
         self.optimizer = torch.optim.Adam(self.np.parameters(), lr=config['lr'])
@@ -182,6 +189,11 @@ class Trainer(torch.nn.Module):
         y_target = total_y[sampled]
         return x_context, y_context, x_target, y_target
 
+    def training_task_split(self, support_x, support_y, query_x, query_y):
+        if self.training_split == 'episode':
+            return support_x, support_y, query_x, query_y
+        return self.new_context_target_split(support_x, support_y, query_x, query_y)
+
     def global_update(self, support_set_xs, support_set_ys, query_set_xs, query_set_ys):
         batch_sz = len(support_set_xs)
         losses = []
@@ -193,8 +205,9 @@ class Trainer(torch.nn.Module):
                 query_set_xs[i] = query_set_xs[i].cuda()
                 query_set_ys[i] = query_set_ys[i].cuda()
         for i in range(batch_sz):
-            x_context, y_context, x_target, y_target = self.new_context_target_split(support_set_xs[i], support_set_ys[i],
-                                                                                 query_set_xs[i], query_set_ys[i])
+            x_context, y_context, x_target, y_target = self.training_task_split(
+                support_set_xs[i], support_set_ys[i], query_set_xs[i], query_set_ys[i]
+            )
             p_y_pred, mu_target, sigma_target, mu_context, sigma_context, C_distribution = self.np(x_context, y_context, x_target,
                                                                                   y_target)
             C_distribs.append(C_distribution)

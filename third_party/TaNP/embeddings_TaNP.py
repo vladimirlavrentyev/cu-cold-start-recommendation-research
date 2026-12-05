@@ -204,22 +204,36 @@ class TaskEncoder(nn.Module):
 
 class MemoryUnit(nn.Module):
     # clusters_k is k keys
-    def __init__(self, clusters_k, emb_size, temperature):
+    def __init__(self, clusters_k, emb_size, temperature, distance_mode="l2", group_representation="sum"):
         super(MemoryUnit, self).__init__()
         self.clusters_k = clusters_k
         self.embed_size = emb_size
         self.temperature = temperature
+        if distance_mode not in ("l2", "squared_l2"):
+            raise ValueError("Unknown cluster distance: {}".format(distance_mode))
+        if group_representation not in ("sum", "linear_sigmoid"):
+            raise ValueError("Unknown group representation: {}".format(group_representation))
+        self.distance_mode = distance_mode
+        self.group_representation = group_representation
+        self.group_projection = (
+            nn.Linear(emb_size, emb_size, bias=False)
+            if group_representation == "linear_sigmoid" else None
+        )
         self.array = nn.Parameter(init.xavier_uniform_(torch.FloatTensor(self.clusters_k, self.embed_size)))
 
     def forward(self, task_embed):
-        res = torch.norm(task_embed-self.array, p=2, dim=1, keepdim=True)
-        res = torch.pow((res / self.temperature) + 1, (self.temperature + 1) / -2)
+        distance = torch.norm(task_embed-self.array, p=2, dim=1, keepdim=True)
+        if self.distance_mode == "squared_l2":
+            distance = distance.square()
+        res = torch.pow((distance / self.temperature) + 1, (self.temperature + 1) / -2)
         # 1*k
         C = torch.transpose(res / res.sum(), 0, 1)
         # 1*k, k*d, 1*d
         value = torch.mm(C, self.array)
         # simple add operation
         new_task_embed = value + task_embed
+        if self.group_projection is not None:
+            new_task_embed = torch.sigmoid(self.group_projection(new_task_embed))
         # calculate target distribution
         return C, new_task_embed
 

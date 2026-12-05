@@ -106,6 +106,12 @@ parser.add_argument('--prediction_loss', choices=('mse', 'bce_logits'), default=
                     help='Prediction loss; bce_logits matches Eq. (18) for implicit feedback.')
 parser.add_argument('--episode_format', choices=('dense', 'ids'), default='dense',
                     help='Store dense one-hot inputs or compact item/user ids.')
+parser.add_argument('--cluster_distance', choices=('l2', 'squared_l2'), default='l2',
+                    help='Original code uses L2; the paper uses squared L2 distance.')
+parser.add_argument('--group_representation', choices=('sum', 'linear_sigmoid'), default='sum',
+                    help='Original code adds embeddings; the paper applies sigmoid(W_o(...)).')
+parser.add_argument('--training_split', choices=('random', 'episode'), default='random',
+                    help='Original code resamples context/target; episode uses fixed support/query.')
 
 parser.add_argument('--first_embedding_dim', type=int, default=32, help='Embedding dimension for item and user.')#1
 parser.add_argument('--second_embedding_dim', type=int, default=16, help='Embedding dimension for item and user.')#1
