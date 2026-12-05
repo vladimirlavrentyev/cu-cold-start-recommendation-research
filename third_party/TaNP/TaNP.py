@@ -1,17 +1,22 @@
 import torch
+import json
 import numpy as np
 from random import randint
 from copy import deepcopy
 from torch.autograd import Variable
 from torch.nn import functional as F
 from collections import OrderedDict
-from embeddings_TaNP import Item, User, Encoder, MuSigmaEncoder, Decoder, Gating_Decoder, TaskEncoder, MemoryUnit
+from embeddings_TaNP import Item, User, Encoder, MuSigmaEncoder, Decoder, Gating_Decoder, TaskEncoder, MemoryUnit, MeLUItemEmbedding, MeLUUserEmbedding
 import torch.nn as nn
 
 class NP(nn.Module):
     def __init__(self, config):
         super(NP, self).__init__()
-        self.x_dim = config['second_embedding_dim'] * 2
+        self.embedding_mode = config.get('embedding_mode', 'ids')
+        self.training_split = config.get('training_split', 'random')
+        if self.embedding_mode not in ('ids', 'melu_content'):
+            raise ValueError('Unknown embedding mode: {}'.format(self.embedding_mode))
+        self.x_dim = config['second_embedding_dim'] * (8 if self.embedding_mode == 'melu_content' else 2)
         # use one-hot or not?
         self.y_dim = 1
         self.z1_dim = config['z1_dim']
@@ -35,8 +40,15 @@ class NP(nn.Module):
         self.dropout_rate = config['dropout_rate']
 
         # Initialize networks
-        self.item_emb = Item(config)
-        self.user_emb = User(config)
+        if self.embedding_mode == 'melu_content':
+            with open(config['content_features_path'], encoding='utf-8') as stream:
+                content = json.load(stream)
+            dimension = config['second_embedding_dim']
+            self.item_emb = MeLUItemEmbedding(content, dimension)
+            self.user_emb = MeLUUserEmbedding(content, dimension)
+        else:
+            self.item_emb = Item(config)
+            self.user_emb = User(config)
         # This encoder is used to generated z actually, it is a latent encoder in ANP.
         self.xy_to_z = Encoder(self.x_dim, self.y_dim, self.enc_h1_dim, self.enc_h2_dim, self.z1_dim, self.dropout_rate)
         self.z_to_mu_sigma = MuSigmaEncoder(self.z1_dim, self.z2_dim, self.z_dim)
@@ -76,6 +88,10 @@ class NP(nn.Module):
 
     # embedding each (item, user) as the x for np
     def embedding(self, x):
+        if self.embedding_mode == 'melu_content':
+            if x.dim() != 2 or x.size(1) != 2:
+                raise ValueError('MeLU content mode requires compact [item_id, user_id] inputs')
+            return torch.cat((self.item_emb(x[:, 0]), self.user_emb(x[:, 1])), dim=1)
         if_dim = self.item_emb.feature_dim
         if x.dim() == 2 and x.size(1) == 2:
             item_x = F.one_hot(x[:, 0].long(), num_classes=if_dim).float()
@@ -96,7 +112,12 @@ class NP(nn.Module):
 
         if self.training:
             # sigma is log_sigma actually
-            mu_target, sigma_target, z_target = self.xy_to_mu_sigma(x_target_embed, y_target)
+            if self.training_split == 'episode':
+                full_x = torch.cat((x_context_embed, x_target_embed), dim=0)
+                full_y = torch.cat((y_context, y_target), dim=0)
+                mu_target, sigma_target, z_target = self.xy_to_mu_sigma(full_x, full_y)
+            else:
+                mu_target, sigma_target, z_target = self.xy_to_mu_sigma(x_target_embed, y_target)
             mu_context, sigma_context, z_context = self.xy_to_mu_sigma(x_context_embed, y_context)
             task = self.xy_to_task(x_context_embed, y_context)
             mean_task = self.aggregate(task)

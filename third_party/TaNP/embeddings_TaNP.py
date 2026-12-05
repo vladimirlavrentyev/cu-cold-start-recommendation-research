@@ -381,3 +381,47 @@ class Gating_Decoder(nn.Module):
 
         y_pred = self.final_projection(hidden_final)
         return y_pred
+
+
+class MeLUItemEmbedding(nn.Module):
+    """Four movie fields, following the feature layout of MeLU."""
+    def __init__(self, features, dimension):
+        super().__init__()
+        sizes = features['vocab_sizes']
+        items = features['items']
+        self.rate = nn.Embedding(sizes['rate'], dimension)
+        self.genre = nn.Linear(sizes['genre'], dimension, bias=False)
+        self.director = nn.Linear(sizes['director'], dimension, bias=False)
+        self.actor = nn.Linear(sizes['actor'], dimension, bias=False)
+        self.register_buffer('rate_ids', torch.tensor([item['rate'] for item in items], dtype=torch.long), persistent=False)
+        for name in ('genre', 'director', 'actor'):
+            matrix = torch.zeros(len(items), sizes[name])
+            for row, item in enumerate(items):
+                matrix[row, item[name]] = 1.0
+            self.register_buffer(name + '_multi_hot', matrix, persistent=False)
+            self.register_buffer(name + '_counts', matrix.sum(dim=1).clamp_min(1), persistent=False)
+
+    def forward(self, ids):
+        ids = ids.long()
+        outputs = [self.rate(self.rate_ids[ids])]
+        for name in ('genre', 'director', 'actor'):
+            matrix = getattr(self, name + '_multi_hot')[ids]
+            counts = getattr(self, name + '_counts')[ids].unsqueeze(1)
+            outputs.append(getattr(self, name)(matrix) / counts)
+        return torch.cat(outputs, dim=1)
+
+
+class MeLUUserEmbedding(nn.Module):
+    """Gender, age, occupation and postal-code embeddings from MeLU."""
+    def __init__(self, features, dimension):
+        super().__init__()
+        sizes = features['vocab_sizes']
+        self.register_buffer('user_fields', torch.tensor(features['users'], dtype=torch.long), persistent=False)
+        self.embeddings = nn.ModuleList([
+            nn.Embedding(sizes[name], dimension)
+            for name in ('gender', 'age', 'occupation', 'zipcode')
+        ])
+
+    def forward(self, ids):
+        values = self.user_fields[ids.long()]
+        return torch.cat([layer(values[:, index]) for index, layer in enumerate(self.embeddings)], dim=1)
