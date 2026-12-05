@@ -136,7 +136,9 @@ Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, по
 через `evaluate_checkpoint.py`. Отдельная проверка авторского цикла с оценкой test
 после каждой эпохи: `docs/lastfm_author_loop_diagnostic.md` и
 `notebooks/tanp_lastfm_author_loop_colab.ipynb`. Проверка функции потерь
-из статьи — `notebooks/tanp_lastfm_bce_colab.ipynb`. Серия контролируемых запусков и повторов с
+из статьи — `notebooks/tanp_lastfm_bce_colab.ipynb`: NDCG@10 на LastFM
+составила 81.19% против 82.10% в статье. Сводка всех девяти метрик —
+в `docs/lastfm_author_loop_diagnostic.md`. Серия контролируемых запусков и повторов с
 другими seed находится в `notebooks/tanp_lastfm_controlled_colab.ipynb`;
 она проверяет влияние числа эпох, learning rate и параметров кластеризации.
 
