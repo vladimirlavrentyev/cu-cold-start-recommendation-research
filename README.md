@@ -164,6 +164,13 @@ NDCG@10 и MAP@10. Открытые расхождения статьи и оп�
 обновлении модели; остальные настройки одинаковы (embedding 32, 150 эпох).
 Основной checkpoint в обоих вариантах выбирается по validation NDCG@10.
 
+Отдельную реконструкцию на исходных прослушиваниях MKR запускает
+`notebooks/tanp_lastfm_mkr_raw_query_negatives_colab.ipynb`. Подготовка данных
+в `scripts/prepare_lastfm_mkr_raw.py` отбирает положительные истории 40–200,
+оставляет 20 положительных событий в support и добавляет отрицательные только
+в query. Данные, модель и отчёт не смешиваются с опубликованным `lastfm_20`;
+различие протоколов описано в `docs/tanp_reproduction_open_questions.md`.
+
 Отдельный запуск на MovieLens-1M с 150 эпохами и выбором checkpoint по
 validation находится в `notebooks/tanp_article_movielens_colab.ipynb`. Он
 сохраняет модель на Google Drive и сравнивает все девять test-метрик со статьёй
