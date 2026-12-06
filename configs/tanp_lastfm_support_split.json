@@ -1,0 +1,21 @@
+{
+  "base_config": "configs/tanp_gating_film_article_lastfm.json",
+  "summary_filename": "tanp_lastfm_support_split.csv",
+  "selection_metrics": ["precision5", "ndcg10", "map10"],
+  "common_parameters": {
+    "prediction_loss": "bce_logits",
+    "cluster_distance": "squared_l2",
+    "group_representation": "linear_sigmoid",
+    "training_split": "episode",
+    "support_size": 20,
+    "query_size": 10,
+    "evaluation_split": "validation",
+    "selection_metric": "ndcg10",
+    "extra_selection_metrics": "precision5,map10",
+    "final_eval_repeats": 10
+  },
+  "variants": [
+    {"key": "fixed_emb32_ep150", "training_split": "episode", "embedding_dim": 32, "num_epoch": 150},
+    {"key": "resampled_emb32_ep150", "training_split": "resampled_episode", "embedding_dim": 32, "num_epoch": 150}
+  ]
+}

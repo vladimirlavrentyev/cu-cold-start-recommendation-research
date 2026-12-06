@@ -112,8 +112,9 @@ parser.add_argument('--cluster_distance', choices=('l2', 'squared_l2'), default=
                     help='Original code uses L2; the paper uses squared L2 distance.')
 parser.add_argument('--group_representation', choices=('sum', 'linear_sigmoid'), default='sum',
                     help='Original code adds embeddings; the paper applies sigmoid(W_o(...)).')
-parser.add_argument('--training_split', choices=('random', 'episode'), default='random',
-                    help='Original code resamples context/target; episode uses fixed support/query.')
+parser.add_argument('--training_split', choices=('random', 'episode', 'resampled_episode'), default='random',
+                    help='random: original variable context; episode: fixed support/query; '
+                         'resampled_episode: redraw exactly support_size observations per update.')
 
 parser.add_argument('--first_embedding_dim', type=int, default=32, help='Embedding dimension for item and user.')#1
 parser.add_argument('--second_embedding_dim', type=int, default=16, help='Embedding dimension for item and user.')#1

@@ -112,7 +112,7 @@ class NP(nn.Module):
 
         if self.training:
             # sigma is log_sigma actually
-            if self.training_split == 'episode':
+            if self.training_split in ('episode', 'resampled_episode'):
                 full_x = torch.cat((x_context_embed, x_target_embed), dim=0)
                 full_y = torch.cat((y_context, y_target), dim=0)
                 mu_target, sigma_target, z_target = self.xy_to_mu_sigma(full_x, full_y)
@@ -142,7 +142,7 @@ class Trainer(torch.nn.Module):
         self._lambda = config['lambda']
         self.prediction_loss = config.get('prediction_loss', 'mse')
         self.training_split = config.get('training_split', 'random')
-        if self.training_split not in ('random', 'episode'):
+        if self.training_split not in ('random', 'episode', 'resampled_episode'):
             raise ValueError('Unknown training split: {}'.format(self.training_split))
         if self.prediction_loss not in ('mse', 'bce_logits'):
             raise ValueError('Unknown prediction loss: {}'.format(self.prediction_loss))
@@ -213,6 +213,17 @@ class Trainer(torch.nn.Module):
     def training_task_split(self, support_x, support_y, query_x, query_y):
         if self.training_split == 'episode':
             return support_x, support_y, query_x, query_y
+        if self.training_split == 'resampled_episode':
+            total_x = torch.cat((support_x, query_x), dim=0)
+            total_y = torch.cat((support_y, query_y), dim=0)
+            support_size = self.opt['support_size']
+            if not 0 < support_size < total_x.size(0):
+                raise ValueError('Resampled episode needs at least one query observation.')
+            order = torch.randperm(total_x.size(0), device=total_x.device)
+            context_indices = order[:support_size]
+            target_indices = order[support_size:]
+            return (total_x[context_indices], total_y[context_indices],
+                    total_x[target_indices], total_y[target_indices])
         return self.new_context_target_split(support_x, support_y, query_x, query_y)
 
     def global_update(self, support_set_xs, support_set_ys, query_set_xs, query_set_ys):

@@ -158,6 +158,12 @@ NDCG@10 и MAP@10. Открытые расхождения статьи и оп�
 включая состав LastFM и будущие MovieLens/Gowalla, зафиксированы в
 `docs/tanp_reproduction_open_questions.md`.
 
+Чтобы отдельно проверить влияние состава support, используйте
+`notebooks/tanp_lastfm_support_split_colab.ipynb`. Он сравнивает фиксированные
+20 наблюдений с повторным случайным выбором ровно 20 наблюдений при каждом
+обновлении модели; остальные настройки одинаковы (embedding 32, 150 эпох).
+Основной checkpoint в обоих вариантах выбирается по validation NDCG@10.
+
 Отдельный запуск на MovieLens-1M с 150 эпохами и выбором checkpoint по
 validation находится в `notebooks/tanp_article_movielens_colab.ipynb`. Он
 сохраняет модель на Google Drive и сравнивает все девять test-метрик со статьёй

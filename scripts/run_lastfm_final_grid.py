@@ -64,7 +64,7 @@ def evaluate_selected(
 
 def save_summary(rows: list[dict], path: Path) -> None:
     columns = (
-        "variant", "embedding_dim", "num_epoch", "selection_metric",
+        "variant", "training_split", "embedding_dim", "num_epoch", "selection_metric",
         "selected_epoch", "validation_score", "test_precision5", "test_ndcg10",
         "test_map10", "paper_score", "gap_pp", "checkpoint",
     )
@@ -80,10 +80,11 @@ def save_summary(rows: list[dict], path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--drive-root", type=Path, required=True)
+    parser.add_argument("--spec", type=Path, default=SPEC_PATH)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    spec = read_json(SPEC_PATH)
+    spec = read_json(args.spec)
     base = read_json(ROOT / spec["base_config"])
     data_dir = (ROOT / base["data_dir"]).resolve()
     if not data_dir.is_dir():
@@ -95,7 +96,7 @@ def main() -> None:
         raise ValueError("Ожидались три заранее заданные метрики выбора.")
     repeats = spec["common_parameters"]["final_eval_repeats"]
     rows = []
-    summary_path = drive_root / "results/tanp_lastfm_final_grid.csv"
+    summary_path = drive_root / "results" / spec.get("summary_filename", "tanp_lastfm_final_grid.csv")
 
     for variant in spec["variants"]:
         key = variant["key"]
@@ -104,6 +105,7 @@ def main() -> None:
             **base["parameters"], **spec["common_parameters"],
             "second_embedding_dim": variant["embedding_dim"],
             "num_epoch": variant["num_epoch"],
+            "training_split": variant.get("training_split", spec["common_parameters"]["training_split"]),
         }
         if parameters["seed"] != 2020 or parameters["support_size"] != 20:
             raise ValueError("Изменён фиксированный split или размер support.")
@@ -119,7 +121,8 @@ def main() -> None:
         config_path = drive_root / "configs" / f"{name}.json"
         run_dir = drive_root / "artifacts/runs" / name
         if args.dry_run:
-            print(f"{key}: embedding={variant['embedding_dim']}, epochs={variant['num_epoch']}, "
+            print(f"{key}: split={parameters['training_split']}, "
+                  f"embedding={variant['embedding_dim']}, epochs={variant['num_epoch']}, "
                   f"validation={','.join(metrics)}, output={run_dir}", flush=True)
             continue
 
@@ -152,6 +155,7 @@ def main() -> None:
             value = test["mean"][metric]
             rows.append({
                 "variant": key,
+                "training_split": parameters["training_split"],
                 "embedding_dim": variant["embedding_dim"],
                 "num_epoch": variant["num_epoch"],
                 "selection_metric": metric,
