@@ -172,11 +172,25 @@ parser.add_argument('--evaluation_split', choices=('test', 'validation'), defaul
                     help='Split evaluated after every epoch. Use validation for model selection.')
 parser.add_argument('--selection_metric', choices=METRIC_NAMES, default='ndcg10',
                     help='Validation metric used to select the final checkpoint.')
+parser.add_argument('--extra_selection_metrics', type=str, default='',
+                    help='Comma-separated additional validation metrics with separate best checkpoints.')
 parser.add_argument('--final_eval_repeats', type=int, default=1,
                     help='Repeated stochastic test evaluations of the selected checkpoint.')
 parser.add_argument('--defer_test', action='store_true',
                     help='Select and save a validation checkpoint without evaluating test.')
 args = parser.parse_args()
+
+extra_selection_metrics = tuple(
+    metric.strip() for metric in args.extra_selection_metrics.split(',') if metric.strip()
+)
+if len(set(extra_selection_metrics)) != len(extra_selection_metrics):
+    raise ValueError('Extra selection metrics must be distinct.')
+if any(metric not in METRIC_NAMES for metric in extra_selection_metrics):
+    raise ValueError('Unknown extra selection metric.')
+if args.selection_metric in extra_selection_metrics:
+    raise ValueError('The primary selection metric must not be repeated as extra.')
+if extra_selection_metrics and args.evaluation_split != 'validation':
+    raise ValueError('Extra selection metrics require validation evaluation.')
 
 if args.final_eval_repeats < 1:
     raise ValueError('--final_eval_repeats must be positive.')
@@ -215,6 +229,9 @@ model_filename = "{}/{}.pt".format(opt['model_save_dir'], opt["id"])
 best_model_filename = "{}/{}.best.pt".format(opt['model_save_dir'], opt["id"])
 final_model_filename = "{}/{}.final.pt".format(opt['model_save_dir'], opt["id"])
 selection_state_filename = "{}/{}.selection.json".format(
+    opt['model_save_dir'], opt["id"]
+)
+extra_selection_state_filename = "{}/{}.extra_selection.json".format(
     opt['model_save_dir'], opt["id"]
 )
 checkpoint_filename = "{}/{}.checkpoint.pt".format(
@@ -307,6 +324,10 @@ if not os.path.exists(model_filename):
             final_model_filename
             if args.evaluation_split == 'validation'
             else None
+        ),
+        extra_selection_metrics=extra_selection_metrics,
+        extra_selection_state_filename=(
+            extra_selection_state_filename if extra_selection_metrics else None
         ),
     )
 

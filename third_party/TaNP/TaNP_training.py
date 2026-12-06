@@ -77,6 +77,8 @@ def training(
     best_model_filename=None,
     selection_state_filename=None,
     final_model_filename=None,
+    extra_selection_metrics=(),
+    extra_selection_state_filename=None,
 ):
     training_set_size = len(train_dataset)
     if sample_order is None:
@@ -100,6 +102,20 @@ def training(
         best_train_loss = float(
             selection_state.get('best_train_loss', best_train_loss)
         )
+
+    extra_selection = {
+        metric: {'best_epoch': None, 'best_value': float('-inf')}
+        for metric in extra_selection_metrics
+    }
+    if extra_selection and extra_selection_state_filename and os.path.exists(extra_selection_state_filename):
+        with open(extra_selection_state_filename, encoding='utf-8') as stream:
+            saved_extra_selection = json.load(stream)
+        if set(saved_extra_selection) != set(extra_selection):
+            raise ValueError('Saved extra selection metrics differ from this run.')
+        extra_selection = saved_extra_selection
+
+    def extra_model_path(metric):
+        return best_model_filename[:-3] + '.' + metric + '.pt'
 
     for epoch in range(start_epoch, num_epoch):
         random.shuffle(sample_order)
@@ -146,6 +162,21 @@ def training(
                             stream,
                             indent=2,
                         )
+            extra_changed = False
+            for metric in extra_selection:
+                current_value = float(metric_values[metric])
+                if current_value > extra_selection[metric]['best_value']:
+                    extra_selection[metric] = {
+                        'best_epoch': epoch,
+                        'best_value': current_value,
+                        'best_train_loss': float(train_loss),
+                        'checkpoint': extra_model_path(metric),
+                    }
+                    torch.save(trainer.state_dict(), extra_model_path(metric))
+                    extra_changed = True
+            if extra_changed and extra_selection_state_filename:
+                with open(extra_selection_state_filename, 'w', encoding='utf-8') as stream:
+                    json.dump(extra_selection, stream, indent=2)
         if epoch == (num_epoch-1):
             attention_filename = os.path.join(
                 os.path.dirname(model_filename), 'output_att.pkl'

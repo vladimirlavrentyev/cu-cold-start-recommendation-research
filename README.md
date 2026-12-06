@@ -150,6 +150,14 @@ Colab T4 находится в `notebooks/tanp_article_lastfm_colab.ipynb`, по
 checkpoint с Google Drive используются повторно при наличии. Таблица и график
 обновляются в отдельном каталоге Drive по мере завершения запусков.
 
+Новый фиксированный протокол LastFM с BCE, квадратом расстояния,
+преобразованием группового представления и 20 взаимодействиями в support:
+`notebooks/tanp_lastfm_final_grid_colab.ipynb`. Он проверяет размерности 16/32,
+100/150 эпох и отдельно сохраняет модели, выбранные по validation P@5,
+NDCG@10 и MAP@10. Открытые расхождения статьи и опубликованного кода,
+включая состав LastFM и будущие MovieLens/Gowalla, зафиксированы в
+`docs/tanp_reproduction_open_questions.md`.
+
 Отдельный запуск на MovieLens-1M с 150 эпохами и выбором checkpoint по
 validation находится в `notebooks/tanp_article_movielens_colab.ipynb`. Он
 сохраняет модель на Google Drive и сравнивает все девять test-метрик со статьёй
