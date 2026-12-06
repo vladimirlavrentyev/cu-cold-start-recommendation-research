@@ -58,7 +58,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def run_one(config: ExperimentConfig, args: argparse.Namespace) -> Path:
-    log_path = config.output_dir / config.run_name / f"{config.run_name}.log"
+    suffix = "validation.log" if config.parameters.get("defer_test") else "log"
+    log_path = config.output_dir / config.run_name / f"{config.run_name}.{suffix}"
     checkpoint_path = config.output_dir / config.run_name / f"{config.run_name}.pt"
     completed_run_exists = log_path.exists() and checkpoint_path.exists()
     if config.parameters.get("evaluation_split") == "validation" and not config.parameters.get("defer_test"):

@@ -43,8 +43,11 @@ class NP(nn.Module):
         if self.embedding_mode == 'melu_content':
             with open(config['content_features_path'], encoding='utf-8') as stream:
                 content = json.load(stream)
+            include_year = bool(config.get('content_include_year', 1))
+            field_count = 9 if 'year' in content['vocab_sizes'] and include_year else 8
+            self.x_dim = config['second_embedding_dim'] * field_count
             dimension = config['second_embedding_dim']
-            self.item_emb = MeLUItemEmbedding(content, dimension)
+            self.item_emb = MeLUItemEmbedding(content, dimension, include_year=include_year)
             self.user_emb = MeLUUserEmbedding(content, dimension)
         else:
             self.item_emb = Item(config)

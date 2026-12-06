@@ -384,12 +384,16 @@ class Gating_Decoder(nn.Module):
 
 
 class MeLUItemEmbedding(nn.Module):
-    """Four movie fields, following the feature layout of MeLU."""
-    def __init__(self, features, dimension):
+    """MeLU movie fields, with an optional release-year embedding."""
+    def __init__(self, features, dimension, include_year=True):
         super().__init__()
         sizes = features['vocab_sizes']
         items = features['items']
         self.rate = nn.Embedding(sizes['rate'], dimension)
+        self.has_year = 'year' in sizes and include_year
+        if self.has_year:
+            self.year = nn.Embedding(sizes['year'], dimension)
+            self.register_buffer('year_ids', torch.tensor([item['year'] for item in items], dtype=torch.long), persistent=False)
         self.genre = nn.Linear(sizes['genre'], dimension, bias=False)
         self.director = nn.Linear(sizes['director'], dimension, bias=False)
         self.actor = nn.Linear(sizes['actor'], dimension, bias=False)
@@ -408,6 +412,8 @@ class MeLUItemEmbedding(nn.Module):
             matrix = getattr(self, name + '_multi_hot')[ids]
             counts = getattr(self, name + '_counts')[ids].unsqueeze(1)
             outputs.append(getattr(self, name)(matrix) / counts)
+        if self.has_year:
+            outputs.append(self.year(self.year_ids[ids]))
         return torch.cat(outputs, dim=1)
 
 

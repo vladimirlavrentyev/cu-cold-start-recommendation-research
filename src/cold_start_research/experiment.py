@@ -79,7 +79,8 @@ def run_training(
     config.validate()
     command = build_training_command(config, project_root, resume=resume)
     run_dir = config.output_dir / config.run_name
-    log_path = run_dir / f"{config.run_name}.log"
+    suffix = "validation.log" if config.parameters.get("defer_test") else "log"
+    log_path = run_dir / f"{config.run_name}.{suffix}"
     checkpoint_path = run_dir / f"{config.run_name}.checkpoint.pt"
     model_path = run_dir / f"{config.run_name}.pt"
 

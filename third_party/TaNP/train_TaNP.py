@@ -103,6 +103,8 @@ parser.add_argument('--id', type=str, default='1', help='used for save hyper-par
 parser.add_argument('--decoder', choices=('film', 'gating_film'), default='film',
                     help='Task modulation decoder used by TaNP.')
 parser.add_argument('--embedding_mode', choices=('ids', 'melu_content'), default='ids')
+parser.add_argument('--content_include_year', type=int, choices=(0, 1), default=1,
+                    help='Use release year when available in content features.')
 parser.add_argument('--content_features_path', type=str, default='')
 parser.add_argument('--prediction_loss', choices=('mse', 'bce_logits'), default='mse',
                     help='Prediction loss; bce_logits matches Eq. (18) for implicit feedback.')
