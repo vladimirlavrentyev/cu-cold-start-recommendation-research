@@ -160,9 +160,12 @@ validation находится в `notebooks/tanp_article_movielens_colab.ipynb`.
 `scripts/prepare_movielens_melu.py`; Colab-аудит данных — в
 `notebooks/tanp_movielens_melu_data_audit_colab.ipynb`. Проверенные
 числа и расхождение с таблицей статьи описаны в
-`docs/movielens_melu_reproduction.md`. Этот этап не обучает модель. Следующий Colab-ноутбук
-`notebooks/tanp_movielens_melu_content_colab.ipynb` обучает отдельный вариант
-TaNP с этими признаками и сохраняет его на Google Drive.
+`docs/movielens_melu_reproduction.md`. Ноутбук
+`notebooks/tanp_movielens_melu_content_colab.ipynb` обучает TaNP с признаками.
+Для контрольного сравнения на том же разбиении подготовлен
+`notebooks/tanp_movielens_melu_id_control_colab.ipynb`: он обучает только
+ID-вариант и сопоставляет все девять test-метрик. Протокол описан в
+`docs/movielens_content_vs_id_control.md`.
 
 Для проверки неоднозначностей статьи и кода по MovieLens-1M подготовлен
 `notebooks/tanp_movielens_embedding_history_colab.ipynb`: четыре варианта
