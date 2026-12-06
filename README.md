@@ -177,6 +177,13 @@ validation находится в `notebooks/tanp_article_movielens_colab.ipynb`.
 и прежним baseline на 100 эпох; конфигурация —
 `configs/tanp_gating_film_article_movielens.json`.
 
+Для фиксации итогового baseline на опубликованном авторами LastFM подготовлен
+`notebooks/tanp_lastfm_final_baseline_colab.ipynb`. Его отдельный конфиг —
+`configs/tanp_gating_film_lastfm_final.json`. Ноутбук проверяет состав данных,
+замораживает конфигурацию, сохраняет checkpoint и все девять test-метрик,
+а также рассчитывает контроль по популярности объектов на тех же эпизодах.
+Числа статьи используются только для сравнения, не для выбора модели.
+
 Отдельная подготовка MovieLens-1M с признаками MeLU находится в
 `scripts/prepare_movielens_melu.py`; Colab-аудит данных — в
 `notebooks/tanp_movielens_melu_data_audit_colab.ipynb`. Проверенные
