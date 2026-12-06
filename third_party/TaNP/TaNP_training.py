@@ -117,6 +117,8 @@ def training(
     def extra_model_path(metric):
         return best_model_filename[:-3] + '.' + metric + '.pt'
 
+    progress_every_batches = int(os.environ.get('TANP_PROGRESS_EVERY_BATCH', '0'))
+
     for epoch in range(start_epoch, num_epoch):
         random.shuffle(sample_order)
         epoch_dataset = [train_dataset[index] for index in sample_order]
@@ -135,6 +137,9 @@ def training(
                 continue
             train_loss, batch_C_distribs = trainer.global_update(supp_xs, supp_ys, query_xs, query_ys)
             all_C_distribs.append(batch_C_distribs)
+            if progress_every_batches > 0 and ((i + 1) % progress_every_batches == 0 or i + 1 == num_batch):
+                print('Epoch {}/{}: batch {}/{}, train_loss {:.6f}'.format(
+                    epoch + 1, num_epoch, i + 1, num_batch, train_loss), flush=True)
 
         metrics = testing(trainer, opt, evaluation_dataset)
         P5, NDCG5, MAP5, P7, NDCG7, MAP7, P10, NDCG10, MAP10 = metrics
