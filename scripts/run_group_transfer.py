@@ -29,6 +29,18 @@ def write_once(path,value):
     else:path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
 
 
+def baseline_backend_path(source_root,name):
+    # run_tanp_cluster_fixed writes next to output_dir.parent / 'configs':
+    # output_dir=<root>/artifacts/runs therefore means <root>/artifacts/configs.
+    # Also accept historical exports that copied configs directly under root.
+    candidates=[Path(source_root)/'artifacts/configs'/(name+'.backend.json'),
+                Path(source_root)/'configs'/(name+'.backend.json')]
+    for path in candidates:
+        if path.is_file():return path
+    searched='\n'.join(str(path) for path in candidates)
+    raise FileNotFoundError('Не найден исходный backend-файл baseline. Проверены пути:\n'+searched)
+
+
 def freeze_baseline(source_root,output,spec,data):
     name=spec['source_run_name'];run=source_root/'artifacts/runs'/name
     summary_path=source_root/'results'/(name+'_summary.json')
@@ -45,7 +57,9 @@ def freeze_baseline(source_root,output,spec,data):
     assert opt['support_size']==20 and opt['training_split']=='episode' and opt['dropout_rate']==0
     assert opt['seed']==2020 and opt['num_epoch']==spec.get('epochs',150)
     assert opt['evaluation_split']=='validation' and opt['selection_metric']=='ndcg10'
-    backend=read(source_root/'configs'/(name+'.backend.json'))
+    backend_path=baseline_backend_path(source_root,name)
+    print('Baseline backend:',backend_path,flush=True)
+    backend=read(backend_path)
     assert backend['backend']=='cluster_fixed_packed'
     # Check exactly the numerical implementation that produced the accepted model.
     for filename,digest in backend['code_sha256'].items():
@@ -66,7 +80,7 @@ def freeze_baseline(source_root,output,spec,data):
     del initial_model
     files={'group2020.best.pt':run/(name+'.best.pt'),'group2020.config':run/(name+'.config'),
            'group2020.selection.json':run/(name+'.selection.json'),'group2020.summary.json':summary_path,
-           'group2020.backend.json':source_root/'configs'/(name+'.backend.json'),
+           'group2020.backend.json':backend_path,
            'group2020.validation.log':run/(name+'.validation.log')}
     hashes={}
     for dest,source in files.items():
