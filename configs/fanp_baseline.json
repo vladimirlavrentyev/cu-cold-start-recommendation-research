@@ -1,0 +1,90 @@
+{
+  "protocol": "fanp_matched_tanp_v1",
+  "training": {
+    "epochs": 150,
+    "batch_size": 32,
+    "learning_rate": 5e-05,
+    "drop_last": true,
+    "gradient_clip": 5.0,
+    "checkpoint_every": 1,
+    "validation_samples": 1,
+    "inference_repeats": 10,
+    "selection_metric": "ndcg10",
+    "training_seeds": [
+      2020
+    ]
+  },
+  "model": {
+    "embedding_dim": 32,
+    "id_hidden_dim": 32,
+    "latent_dim": 32,
+    "flow_condition_dim": 64,
+    "task_dim": 32,
+    "hidden_dims": [
+      64,
+      32
+    ],
+    "decoder_dims": [
+      64,
+      32
+    ],
+    "hyper_hidden": [
+      64
+    ],
+    "flow_layers": 2,
+    "flow_hidden": [
+      64,
+      64
+    ],
+    "flow_max_log_scale": 2.0,
+    "flow_permute": true,
+    "regularizer": "kl",
+    "kl_samples": 1,
+    "mmd_samples": 16,
+    "mmd_bandwidth": 5.656854249492381,
+    "mmd_squared": false,
+    "centroids": 10,
+    "pool_count": 3,
+    "temperature": 1.0,
+    "cluster_lambda": 0.1,
+    "detach_cluster_target": true,
+    "content_include_year": false,
+    "pretrain_epochs": 5,
+    "pretrain_lr": 0.001,
+    "pretrain_batch_size": 256
+  },
+  "datasets": {
+    "movielens": {
+      "embedding_mode": "content",
+      "prediction_loss": "mse",
+      "centroids": 10,
+      "cluster_lambda": 1.0
+    },
+    "lastfm": {
+      "embedding_mode": "ids",
+      "prediction_loss": "bce_logits",
+      "centroids": 10,
+      "cluster_lambda": 0.1
+    }
+  },
+  "variants": {
+    "fanp": {
+      "regularizer": "kl"
+    },
+    "fanp_m": {
+      "regularizer": "mmd",
+      "dataset_overrides": {
+        "lastfm": {
+          "centroids": 20
+        }
+      }
+    }
+  },
+  "notes": [
+    "Reimplementation from paper and appendices. Not author code or exact table configuration.",
+    "Epoch budget, widths, sample count, bandwidth, gradient clipping and numeric bounds are project choices.",
+    "Appendix C three-pool initialization: Xavier, row-wise Gaussian and train-only two-tower pretraining. Gaussian variances and warmup settings are explicit reconstruction choices.",
+    "Independent training seeds and repeated inference are distinct. Default one training seed is preliminary.",
+    "MovieLens40 and published LastFM30 are frozen project protocols; FANP appendix specifies40 for all user datasets."
+  ]
+}
