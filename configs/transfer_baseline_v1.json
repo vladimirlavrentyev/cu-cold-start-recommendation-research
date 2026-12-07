@@ -1,0 +1,42 @@
+{
+  "baseline_id": "movielens_group_corrected_packed_no_year_seed2020_v1",
+  "source_drive_folder": "tanp_movielens_cluster_fixed_fast_seed2020",
+  "source_run_name": "tanp_gating_film_movielens_final_v1_seed2020_no_year_cluster_fixed_packed",
+  "selected_epoch": 72,
+  "validation_ndcg10": 0.7364665269851685,
+  "reported_test_pct": {
+    "precision5": 57.643,
+    "ndcg5": 74.218,
+    "map5": 47.28,
+    "precision7": 57.67,
+    "ndcg7": 73.911,
+    "map7": 45.884,
+    "precision10": 57.979,
+    "ndcg10": 73.462,
+    "map10": 45.598
+  },
+  "metric_provenance": "User-supplied Colab output; runtime freeze verifies full-precision saved JSON and checkpoint hashes.",
+  "primary_metric": "ndcg10",
+  "training_seeds": [
+    2020,
+    2021,
+    2022
+  ],
+  "support_sizes": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "inference_repeats": 10,
+  "alphas_on_frozen_group": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "practical_delta": 0.01,
+  "bootstrap_repeats": 2000,
+  "interpretation": "Project baseline, not an exact reproduction of the paper table. Smaller support is an inference stress test after training with support 20.",
+  "epochs": 150
+}
