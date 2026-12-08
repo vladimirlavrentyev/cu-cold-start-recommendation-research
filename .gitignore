@@ -44,3 +44,9 @@ paper/*.out
 paper/*.pdf
 !paper/main.pdf
 paper/*.toc
+
+# Reported experimental snapshot and reproducible paper figures
+!results/reported/
+!results/reported/**
+!paper/figures/current_results/
+!paper/figures/current_results/**

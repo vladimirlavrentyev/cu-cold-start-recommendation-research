@@ -1,0 +1,2 @@
+dataset,model,seed,selected_epoch_zero_based,test_users,precision5,ndcg5,map5,precision7,ndcg7,map7,precision10,ndcg10,map10
+MovieLens,TaNP accepted,2020,72,656,0.57643,0.74218,0.4728,0.5767,0.73911,0.45884,0.57979,0.73462,0.45598

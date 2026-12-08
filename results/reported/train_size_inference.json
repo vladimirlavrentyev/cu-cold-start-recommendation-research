@@ -1,0 +1,12 @@
+{
+  "users": 656,
+  "training_seeds": 1,
+  "mean_ndcg10_delta_pp": 0.1705606115853659,
+  "conditional_ci95_pp": [
+    -0.08235611422256056,
+    0.43236041267911546
+  ],
+  "fraction_helped_over_1pp": 0.3384146341463415,
+  "fraction_harmed_over_1pp": 0.27134146341463417,
+  "caveat": "Fixed validation and test40. More updates at equal epochs. User bootstrap conditional on one trained pair. Test explored."
+}

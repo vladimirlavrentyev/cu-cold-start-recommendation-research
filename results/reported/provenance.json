@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-08",
+  "origin": "Aggregates reported by the user after Colab runs. No new model training for this publication.",
+  "source_files": {
+    "group_transfer_user_output": "1062b52d6516ab82370d25c5f468547d13986c50bce3946a6220e41dfbe0adf2",
+    "fanp_user_output": "f724b1b278d8dd816ed2ea399fbc6dce2c529b36ccc01b4f1d8edef979ffeb8d",
+    "movielens_year_user_output": "9bc1f5524d3c494db0a638e8230b2cadcdf89cc56d688eabb3e64632094a0d77"
+  },
+  "additional_sources": "Conversation: train30 paired output, accepted clustering-fixed checkpoint, embedding/history screenshot and LastFM protocol screenshots.",
+  "precision": "Retains the printed precision; CSV values are not unrounded primary predictions.",
+  "unavailable": "Full epoch histories and per-user primary predictions from Google Drive not imported. No reconstructed training curves, empirical CDF, or assignment-entropy histogram. No completed FANP diagnostic results supplied.",
+  "files": {
+    "accepted_tanp_movielens.csv": "a8e242317bd5bc96c888646adc395b5e875f5e0fa067c5360f1987bbbd3f684c",
+    "fanp_and_controls.csv": "ff6e26048ea0a45cce86fe4cdb75483aa1762e2cb7f71866e0a36dd10db65575",
+    "fanp_selection.csv": "5929664f7281b317cf07859c9c59b7fdf8814470ba65dba0fd4e9a117ca0dc92",
+    "group_transfer_effects_support20.csv": "e9bbcc4e7838f8b1be96dec1dd564460c9a8e42981f605cc24f080525a9ebe58",
+    "group_transfer_mean_metrics.csv": "2324a1800031d68cb424c04a8cb4bb88d137963fa4e4363b5f75a07ec87babf6",
+    "lastfm_protocol_variants.csv": "77ed197de9c631ba6eebc705eef1ef909a7b768f36f5fe143527e814713cec00",
+    "lastfm_protocols.csv": "37fce40efdb2d7eec5851b5fff43008b7674ebc7ca3be92156d5ba6513055ebb",
+    "movielens_cluster_fix.csv": "5a2f07d553fe337776ec105f373fe1f6ced4b21a0d1e8c3735f8579934c91c45",
+    "movielens_embedding_history.csv": "22646cc884c2501591a067fa2fe6fedfb8fc03a8bd759739e5c45479ae18e341",
+    "movielens_train_size.csv": "8dd43946a1e6c4f8472a0c38bdc98f40efe2b3c6690fca5759b734ea81f490c8",
+    "movielens_year.csv": "ca4aa487590e286f173cd16b2bb77aacd39ab5e1a57b6e3f0ad47e98302c6d7e",
+    "paper_reference_percent.csv": "1eeb68d103eff429343642e270be4ba278872ad8016c123201ce00e50ff5180d"
+  }
+}

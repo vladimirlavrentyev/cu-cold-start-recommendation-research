@@ -1,0 +1,3 @@
+effect,support_size,mean_delta,ci_low,ci_high,seed_std,users,seeds,fraction_helped,fraction_harmed,fraction_practically_helped,fraction_practically_harmed,conditional_mean_harm,same_sign_harm_all_seeds
+training_effect,20,0.000237,-0.000403,0.000928,0.000829,656,3,0.417683,0.458841,0.091463,0.080793,-0.005219,0.001524
+intervention_effect,20,1e-06,-3.6e-05,4.3e-05,2.6e-05,656,3,0.091463,0.106707,0.0,0.0,-0.000449,0.0

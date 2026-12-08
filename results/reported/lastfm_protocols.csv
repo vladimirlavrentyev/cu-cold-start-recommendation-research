@@ -1,0 +1,3 @@
+protocol,train_users,validation_users,test_users,precision5_pct,ndcg10_pct,map10_pct,pop_precision5_pct,pop_ndcg10_pct,pop_map10_pct
+"Published archive, fixed support",248,35,66,69.48,78.89,83.59,75.76,82.12,85.66
+Raw listening reconstruction,1289,172,350,95.08,94.01,90.26,,,

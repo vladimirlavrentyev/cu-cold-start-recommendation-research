@@ -1,0 +1,5 @@
+dataset,model,selected_epoch_zero_based,validation_ndcg10
+movielens,FANP,41,0.74088
+movielens,FANP-M,74,0.744847
+lastfm,FANP,18,0.777563
+lastfm,FANP-M,6,0.774051

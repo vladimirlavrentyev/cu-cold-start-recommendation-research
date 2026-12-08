@@ -4,6 +4,11 @@
 
 [Актуальный текст исследования в PDF](paper/main.pdf)
 
+Версия отчёта от **8 декабря 2026** включает текущие TaNP/FANP-результаты,
+Group/Personal, контроль train30/train40, простые контроли и приложения
+с диагностическими таблицами. [Числа и происхождение](results/reported/README.md).
+Собрать графики, таблицы и PDF одной командой: `./scripts/build_paper.sh`.
+
 ## Исследовательская гипотеза
 
 Для отдельных новых пользователей групповое знание может ухудшать качество рекомендаций по сравнению с моделью, использующей только личную историю.
@@ -22,7 +27,7 @@ embedding 32, исправленная кластеризационная пот
 [Ноутбук эксперимента](https://colab.research.google.com/github/vladimirlavrentyev/cu-cold-start-recommendation-research/blob/main/notebooks/tanp_group_transfer_colab.ipynb),
 [протокол и ограничения](docs/group_transfer_experiment.md).
 
-Следующий этап — **FANP и FANP-M на MovieLens и LastFM**:
+Выполнены первые обучения **FANP и FANP-M на MovieLens и LastFM**:
 [открыть новый Colab](https://colab.research.google.com/github/vladimirlavrentyev/cu-cold-start-recommendation-research/blob/main/notebooks/fanp_baselines_colab.ipynb).
 Реализованы условный авторегрессионный flow, отдельные личное и групповое
 представления, три памяти из приложения статьи и адаптивный декодер.
@@ -30,9 +35,10 @@ embedding 32, исправленная кластеризационная пот
 Предусмотрены CUDA для A100/L4/T4, сохранение каждой эпохи, resume, отдельная
 итоговая test-оценка и сравнение с train-only популярностью/средним рейтингом.
 
-Это реализация по статье с явно обозначенными решениями реконструкции,
-проверенная тестами и коротким CPU-прогоном. Полные FANP-обучения на GPU ещё
-не выполнены. [Соответствие статье, настройки и ограничения](docs/fanp_implementation.md).
+Это реализация по статье с явно обозначенными решениями реконструкции. Полные FANP-обучения завершены: на MovieLens NDCG@10 равна 73.729%
+для FANP и 73.440% для FANP-M; средний рейтинг фильма даёт 73.977%.
+На LastFM обе модели уступают популярности. Эти результаты имеют один
+training seed и не заявляются улучшением опубликованных таблиц. [Соответствие статье, настройки и ограничения](docs/fanp_implementation.md).
 
 Для проверки готовых моделей подготовлен отдельный
 [Colab с диагностикой FANP](https://colab.research.google.com/github/vladimirlavrentyev/cu-cold-start-recommendation-research/blob/main/notebooks/fanp_diagnostics_colab.ipynb).

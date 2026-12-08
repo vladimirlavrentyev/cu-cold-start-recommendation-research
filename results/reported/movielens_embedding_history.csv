@@ -1,0 +1,5 @@
+embedding,history_min,train_users,original_test_users,selected_epoch_zero_based,original_precision5_pct,original_ndcg10_pct,original_map10_pct,common_precision5_pct,common_ndcg10_pct,common_map10_pct
+32,30,2577,760,66,58.71,75.5,51.1,57.77,74.18,46.3
+16,30,2577,760,71,58.92,75.49,51.12,58.02,74.21,46.41
+32,40,2190,656,69,57.56,74.06,46.06,57.56,74.07,46.06
+16,40,2190,656,74,57.59,73.93,45.91,57.59,73.93,45.9
