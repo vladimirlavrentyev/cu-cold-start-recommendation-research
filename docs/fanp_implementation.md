@@ -108,3 +108,18 @@ python scripts/report_fanp.py --output-root OUTPUT --data-root DATA
 ```
 
 `MOVIE_SOURCE` — распакованный сохранённый MovieLens baseline; Colab выполняет восстановление автоматически. Отдельные метрики и индивидуальные предсказания сохраняются в `OUTPUT/results/<model_dataset_seed>/`, общие таблицы — в `OUTPUT/results/`, графики — в `OUTPUT/figures/`, веса и состояние обучения — в `OUTPUT/artifacts/runs/`.
+
+
+## Диагностика готовых FANP-моделей
+
+[Отдельный Colab](https://colab.research.google.com/github/vladimirlavrentyev/cu-cold-start-recommendation-research/blob/main/notebooks/fanp_diagnostics_colab.ipynb) читает готовые checkpoint и архивы из `fanp_matched_baselines_v1`. Все новые результаты сохраняются в `fanp_diagnostics_v1`. Численный код базового FANP не изменён.
+
+1. На validation сохраняются прогнозы, квантили, разброс между кандидатами каждого пользователя и метрики. Для LastFM выводится доля вероятностей в диапазоне 0.49–0.51. Из исходной истории и повторного расчёта получаются компоненты prediction/regularization/clustering loss с их весами. MC-оценка KL может колебаться, поэтому выводится несколько повторов.
+2. С одинаковыми кандидатами и latent noise проверяются перестановка пар support, перемешивание только его оценок, перестановка групповых векторов между пользователями и точная identity-модуляция (масштаб 1, сдвиг 0). Нулевой групповой вектор не используется для выключения модуляции. User-bootstrap CI условен на модели и разбиении. Это чувствительность готовой модели, а не эффект повторного обучения без группового знания. Label shuffle проверяет использование оценок истории, но не все формы персонализации; доля реально изменённых историй выводится отдельно.
+3. Копия каждого checkpoint дообучается на фиксированных 16 train-пользователях 200 шагов с Adam 1e-3 в двух режимах: deterministic support-inference prediction-only и исходный stochastic full-objective. Оба стартуют с одинаковых весов. Это не чистая абляция регуляризации: различаются также posterior и stochasticity. RMSE/NDCG считаются на тех же train-кандидатах через support-only inference с нулевым latent noise. Проверяется запоминание, не обобщение. Нет автоматического требования нулевого loss от полного вероятностного метода.
+
+Настройки: `configs/fanp_diagnostics.json`. Главный модуль: `scripts/run_fanp_diagnostics.py` (`--phase inspect`, `tiny` или `all`). Отдельная отрисовка: `scripts/report_fanp_diagnostics.py`. Исходные веса и данные только читаются; tiny-check имеет собственный optimizer checkpoint и RNG для resume. После изменения диагностического протокола нужен новый output-root.
+
+Основные результаты: `results/prediction_distributions.csv`, `results/sensitivity.csv`, `results/tiny_summary.csv`. Детальные CSV, прогнозы и tiny-checkpoint находятся в `runs/<name>/`, рисунки PNG/PDF — в `figures/`. Test-качество не вычисляется. Метаданные всего датасета могут читаться для проверки SHA, но test-метки не участвуют в оптимизации или диагностических метриках.
+
+Шесть дополнительных тестов проверяют точную identity-модуляцию, восстановление hooks после исключения, корректность перестановок, общие latent draws, доноров без самопереноса и возобновление tiny-check. Полный диагностический цикл четырёх коротких CPU-моделей проверен; CUDA-прогон на реальных готовых моделях выполняется пользователем в Colab.

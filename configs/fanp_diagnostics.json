@@ -1,0 +1,10 @@
+{
+  "repeats": 5,
+  "loss_repeats": 3,
+  "batch_size": 32,
+  "tiny_users": 16,
+  "tiny_steps": 200,
+  "tiny_lr": 0.001,
+  "tiny_every": 20,
+  "tiny_seed": 31415
+}
