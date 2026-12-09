@@ -45,3 +45,11 @@ The data archive and individual prediction bundles are still needed to recompute
 all paired statistics independently. Ellipsized DataFrame scope descriptions are
 not treated as new primary metadata; the complete protocol is documented in code
 and the manuscript.
+
+## Editorial audit additions
+
+`algorithmic_selected_mixtures.csv` contains the selected validation weights printed in cell 8 of the executed final-checks notebook. In LastFM the constant mixtures of either global or smoothed statistics with item neighborhoods selected weight zero for the statistics component, explaining identical ranking contrasts.
+
+`paper/figures/current_results/prefinal/support_*_source.png` are unchanged original embedded plots from the executed improvements notebook for all five support lengths. Source checksums and cell/output indices are recorded in `algorithmic_provenance.json`. Vector labels in `paper/figures/support_curves.tex` replace code identifiers for publication; no curve or numerical value was reconstructed from pixels.
+
+The six individual schedule-minus-fixed effects already preserved in `algorithmic_schedule_fixed_resplits.csv` are now rendered as a separate table. They must not be substituted for the unavailable individual effects of the primary group-versus-smoothed-statistics mixture contrast. See `docs/reproducibility_manifest.md` for known and missing runtime metadata.

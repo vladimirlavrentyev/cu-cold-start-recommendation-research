@@ -1,0 +1,58 @@
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=0.96\textwidth]{current_results/prefinal/support_movielens_source.png}};
+\begin{scope}[x={(img.south east)},y={(img.north west)}]
+\fill[white] (0.1,0.930) rectangle (0.97,1);
+\node[font=\small,anchor=center] at (0.54,0.977) {MovieLens: полоса --- SD трёх инициализаций};
+\fill[white] (0.25,0) rectangle (0.87,0.057);
+\node[font=\small,anchor=center] at (0.54,0.027) {Число известных взаимодействий $n$};
+\fill[white] (0.791,0.125) rectangle (0.985,0.344);
+\filldraw[fill=white,draw=black!20,rounded corners=2pt] (0.553,0.12) rectangle (0.979,0.343);
+\definecolor{curvecolor}{HTML}{1f77b4}
+\draw[curvecolor,line width=1.1pt] (0.567,0.318) -- (0.611,0.318);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.318) {Группы};
+\definecolor{curvecolor}{HTML}{ff7f0e}
+\draw[curvecolor,line width=1.1pt] (0.567,0.275) -- (0.611,0.275);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.275) {Соседство};
+\definecolor{curvecolor}{HTML}{2ca02c}
+\draw[curvecolor,line width=1.1pt] (0.567,0.232) -- (0.611,0.232);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.232) {Смесь, постоянный вес};
+\definecolor{curvecolor}{HTML}{d62728}
+\draw[curvecolor,line width=1.1pt] (0.567,0.189) -- (0.611,0.189);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.189) {Смесь, вес от $n$};
+\definecolor{curvecolor}{HTML}{9467bd}
+\draw[curvecolor,line width=1.1pt] (0.567,0.146) -- (0.611,0.146);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.146) {Смесь, отдельный вес};
+\end{scope}
+\end{tikzpicture}
+\par\medskip
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=0.96\textwidth]{current_results/prefinal/support_lastfm_source.png}};
+\begin{scope}[x={(img.south east)},y={(img.north west)}]
+\fill[white] (0.1,0.930) rectangle (0.97,1);
+\node[font=\small,anchor=center] at (0.54,0.977) {LastFM: полоса --- SD трёх инициализаций};
+\fill[white] (0.25,0) rectangle (0.87,0.057);
+\node[font=\small,anchor=center] at (0.54,0.027) {Число известных взаимодействий $n$};
+\fill[white] (0.094,0.706) rectangle (0.284,0.925);
+\filldraw[fill=white,draw=black!20,rounded corners=2pt] (0.553,0.12) rectangle (0.979,0.343);
+\definecolor{curvecolor}{HTML}{1f77b4}
+\draw[curvecolor,line width=1.1pt] (0.567,0.318) -- (0.611,0.318);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.318) {Группы};
+\definecolor{curvecolor}{HTML}{ff7f0e}
+\draw[curvecolor,line width=1.1pt] (0.567,0.275) -- (0.611,0.275);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.275) {Соседство};
+\definecolor{curvecolor}{HTML}{2ca02c}
+\draw[curvecolor,line width=1.1pt] (0.567,0.232) -- (0.611,0.232);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.232) {Смесь, постоянный вес};
+\definecolor{curvecolor}{HTML}{d62728}
+\draw[curvecolor,line width=1.1pt] (0.567,0.189) -- (0.611,0.189);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.189) {Смесь, вес от $n$};
+\definecolor{curvecolor}{HTML}{9467bd}
+\draw[curvecolor,line width=1.1pt] (0.567,0.146) -- (0.611,0.146);
+\node[font=\footnotesize,anchor=west,inner sep=0pt] at (0.624,0.146) {Смесь, отдельный вес};
+\end{scope}
+\end{tikzpicture}
+\par\medskip
+\caption{Качество при пяти длинах истории на фиксированных пользователях и кандидатах: сверху MovieLens, снизу LastFM. Показаны исходные кривые выполненного эксперимента; полосы --- стандартное отклонение по трём инициализациям кластеризации, а не доверительные интервалы. Постоянный вес и единое правило веса от $n$ выбираются по средней валидационной метрике пяти длин. «Отдельный вес» --- диагностический подбор по валидации для каждого $n$.}\label{fig:support_curves}
+\end{figure}

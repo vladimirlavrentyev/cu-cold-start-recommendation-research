@@ -31,16 +31,16 @@ table('datasets','Состав фиксированных эпизодов по�
 papers=read('neural_paper_tables'); fanp=read('fanp_and_controls'); accepted=read('accepted_tanp_movielens')[0]
 rows=[]
 for ds in ['movielens','lastfm']:
- for r in papers:
-  if r['dataset']==ds:rows.append([DS[ds],r['model'],'Статья',r['precision5'],r['ndcg10'],r['map10']])
- if ds=='movielens':rows.append([DS[ds],'TaNP','Воспроизведение',*[number(100*float(accepted[k])) for k in ['precision5','ndcg10','map10']]])
+ if ds=='movielens':
+  rows.append([DS[ds],'TaNP',1,10,*[number(100*float(accepted[k])) for k in ['precision5','ndcg10','map10']]])
  else:
-  r=read('lastfm_protocols')[0];rows.append([DS[ds],'TaNP','Фиксированная история',r['precision5_pct'],r['ndcg10_pct'],r['map10_pct']])
+  r=read('lastfm_protocols')[0]
+  rows.append([DS[ds],'TaNP',1,10,r['precision5_pct'],r['ndcg10_pct'],r['map10_pct']])
  for r in fanp:
   if r['dataset']==ds and r['model'] in ['FANP','FANP-M','Mean rating' if ds=='movielens' else 'Popularity']:
-   label='Средний рейтинг' if r['model']=='Mean rating' else 'Популярность' if r['model']=='Popularity' else r['model']
-   rows.append([DS[ds],label,'Наши данные',*[number(100*float(r[k])) for k in ['precision5','ndcg10','map10']]])
-table('neural','Опубликованные ориентиры и полученные нейронные результаты при истории 20.','tab:neural','llXrrr',['Набор','Метод','Источник','$P^*@5$','NDCG@10','$MAP^*@10$'],rows,'Метрики в процентах. Статьи: TaNP~\\citep{lin2021tanp}, FANP/FANP-M~\\citep{lin2024fanp}. Собственные сети: одно обучение и десять повторов вероятностного вывода; LastFM TaNP здесь --- согласованный вариант с фиксированной историей.')
+   label={'Mean rating':'Средний рейтинг','Popularity':'Популярность'}.get(r['model'],r['model'])
+   rows.append([DS[ds],label,r['training_seeds'],r['inference_repeats'],*[number(100*float(r[k])) for k in ['precision5','ndcg10','map10']]])
+table('neural','Нейронные и простые базовые методы в восстановленном протоколе при истории 20.','tab:neural','lXrrrrr',['Набор','Метод','Обуч.','Вывод','$P^*@5$','NDCG@10','$MAP^*@10$'],rows,'Метрики в процентах. «Обуч.» --- число независимых обучений, «Вывод» --- число оценок одной модели. Десять выборок скрытой переменной не оценивают вариативность обучения. Для TaNP на LastFM показан вариант с фиксированной историей; FANP и FANP-M реализованы независимо. Опубликованные оценки приведены в приложении~\\ref{app:allmetrics}.')
 table('selected','Конфигурации компонентов, выбранные по валидации.','tab:selected','lXrrrrX',['Набор','Профиль','$k$','$\\lambda$','$\\tau$','$h$','Вес группы'],[
  ['MovieLens','Отклонения рейтинга, SVD',120,1,1,20,'Постоянный: 0.75; переменный: $10/(10+n)$'],['LastFM','Положительные события, SVD',15,1,1,3,'Постоянный: 0.75; переменный: $n/(1+n)$']], 'Общая размерность представлений --- 16. Для MovieLens $\\lambda_0=10$, для сходства объектов $\\eta=10$. SVD --- усечённое сингулярное разложение.')
 main=read('algorithmic_main_support20')
@@ -60,14 +60,20 @@ selected=[('movielens','v2_schedule','knn','Г+С(д) $-$ С'),('movielens','v2_
 rows=[]
 for ds,m,r,label in selected:
  x=contrast(ds,m,r);rows.append([DS[ds],label,signed(x['delta_pp']),f"[{signed(x['ci95_low_pp'])}; {signed(x['ci95_high_pp'])}]"])
-table('contrasts','Парные эффекты при истории 20 на основном разбиении.','tab:contrasts','lXrr',['Набор','Сравнение','$\\Delta$, п.п.','95\\%-интервал'],rows,'Г --- группы; С --- соседство; О --- общая статистика; У --- сглаженная общая статистика; (п) --- постоянный вес; (д) --- вес от длины истории. Веса всех смесей выбраны по одинаковой валидационной сетке. Интервалы получены парным bootstrap пользователей; границы интерпретации описаны в разделе~\\ref{sec:limitations}.')
+table('contrasts','Парные эффекты при истории 20 на основном разбиении; 95\\%-е перцентильные bootstrap-интервалы.','tab:contrasts','lXrr',['Набор','Сравнение','$\\Delta$, п.п.','95\\%-интервал'],rows,'Г --- группы; С --- соседство; О --- общая статистика; У --- сглаженная общая статистика; (п) --- постоянный вес; (д) --- вес от длины истории. Веса всех смесей выбраны по одинаковой валидационной сетке. Процедура интервалов задана в разделе~\\ref{sec:statistics}. В LastFM постоянные смеси О+С и У+С выбрали вес статистики 0 и совпадают с С; одинаковые строки не являются независимыми сравнениями.')
 robust=read('algorithmic_robustness_support20')
 robsel=[('movielens','v2_schedule','knn','Г+С(д) $-$ С'),('movielens','group_knn_schedule','global_knn_schedule','Г+С(д) $-$ О+С(д)'),('movielens','group_knn_schedule','smoothed_knn_schedule','Г+С(д) $-$ У+С(д)'),('movielens','group_knn_fixed','smoothed_knn_fixed','Г+С(п) $-$ У+С(п)'),('movielens','v2_schedule','v2_fixed','Г+С(д) $-$ Г+С(п)'),('lastfm','group_knn_fixed','global_knn_fixed','Г+С(п) $-$ О+С(п)'),('lastfm','v2_schedule','knn','Г+С(д) $-$ С'),('lastfm','v2_schedule','v2_fixed','Г+С(д) $-$ Г+С(п)')]
 rows=[]
 for ds,m,r,label in robsel:
  x=next(x for x in robust if x['dataset']==ds and x['method']==m and x['reference']==r)
  rows.append([DS[ds],label,signed(x['mean_delta_pp']),number(x['split_sd_pp'],3),x['positive_splits']+'/3'])
-table('robustness','Парные эффекты на трёх дополнительных разбиениях, история 20.','tab:robustness','lXrrr',['Набор','Сравнение','Среднее, п.п.','SD, п.п.','$\\Delta>0$'],rows,'Параметры и веса фиксированы по основному разбиению. Последняя колонка --- число разбиений с положительной средней разностью.')
+table('robustness','Сводка парных эффектов на трёх дополнительных разбиениях, история 20.','tab:robustness','lXrrr',['Набор','Сравнение','Среднее, п.п.','SD, п.п.','$\\Delta>0$'],rows,'Параметры и веса фиксированы по основному разбиению. Последняя колонка --- число разбиений с положительной средней разностью.')
+rows=[]
+for ds in ['movielens','lastfm']:
+ for r in read('algorithmic_schedule_fixed_resplits'):
+  if r['dataset']==ds:
+   rows.append([DS[ds],r['resplit_seed'],signed(r['delta_pp']),f"[{signed(r['ci95_low_pp'])}; {signed(r['ci95_high_pp'])}]"])
+table('resplit_values','Переменный вес минус постоянный: отдельные разбиения при истории 20.','tab:resplit_values','lrrr',['Набор','Генератор','$\\Delta$, п.п.','95\\%-интервал'],rows,'Сравниваются две смеси группового и соседского компонентов. 95\\%-е перцентильные bootstrap-интервалы рассчитаны по процедуре раздела~\\ref{sec:statistics}. Это сравнение правил веса, а не добавочного вклада групп относительно сглаживания и соседства.')
 factor=read('group_factorial_validation');rows=[]
 for r in factor:rows.append([r['K'],number(r['smoothing'],0),number(100*float(r['validation_score']),3),number(100*float(r['clustering_seed_sd']),3),r['smallest_group']+'--'+r['largest_group']])
 table('factorial','Раздельное варьирование числа групп и сглаживания MovieLens.','tab:factorial','rrrrr',['$k$','$\\lambda$','NDCG@10, \\%','SD, п.п.','Размер группы'],rows,'Метрика усреднена по валидационным пользователям, пяти размерам истории и трём инициализациям. Размеры групп относятся к сохранённой диагностике выбранного разбиения.')
@@ -76,11 +82,11 @@ for ds in ['lastfm','movielens']:
  rows=[]
  for r in papers:
   if r['dataset']==ds:rows.append([r['model']+' (статья)',*[number(r[k]) for k in metrics]])
- if ds=='movielens':rows.append(['TaNP (наша)',*[number(100*float(accepted[k])) for k in metrics]])
- else:rows.append(['TaNP (наша)',*[number(read('lastfm_fixed_support_percent')[0][k]) for k in metrics]])
+ if ds=='movielens':rows.append(['TaNP (проект)',*[number(100*float(accepted[k])) for k in metrics]])
+ else:rows.append(['TaNP (проект)',*[number(read('lastfm_fixed_support_percent')[0][k]) for k in metrics]])
  for r in fanp:
   if r['dataset']==ds and r['model'] in ['FANP','FANP-M','Mean rating' if ds=='movielens' else 'Popularity']:
-   label={'Mean rating':'Средний рейтинг','Popularity':'Популярность'}.get(r['model'],r['model']+' (наша)')
+   label={'Mean rating':'Средний рейтинг','Popularity':'Популярность'}.get(r['model'],r['model']+' (проект)')
    rows.append([label,*[number(100*float(r[k])) for k in metrics]])
  table('all_'+ds,'Полные программные метрики '+DS[ds]+', проценты.','tab:all_'+ds,'X'+'r'*9,['Метод','$P^*_5$','$N_5$','$M^*_5$','$P^*_7$','$N_7$','$M^*_7$','$P^*_{10}$','$N_{10}$','$M^*_{10}$'],rows,'$N_K$ обозначает NDCG@$K$, $M^*_K$ --- $MAP^*@K$. Опубликованные строки взяты из соответствующих статей. Определения точности отличаются от стандартной бинарной релевантности.')
 labels=['Исходная потеря: MSE','Кросс-энтропия','Кросс-энтропия + квадрат расстояния','Кросс-энтропия + преобразование группы','Кросс-энтропия + фиксированная история','Все три изменения','Все изменения + средняя сеть','Все изменения + широкая сеть']

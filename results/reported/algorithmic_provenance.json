@@ -74,5 +74,30 @@
   ],
   "additional_conversation_evidence": {
     "lastfm_fixed_support_percent.csv": "Previously supplied user output: selected epoch 146, archive episodes 248/35/66, TaNP vs popularity nine-metric table. Two-decimal percentage precision. No new evaluation."
-  }
+  },
+  "editorial_additions": [
+    {
+      "file": "paper/figures/current_results/prefinal/support_movielens_source.png",
+      "notebook": "Копия_блокнота__algorithmic_improvements_colab_ipynb_.ipynb",
+      "cell": 14,
+      "output": 23,
+      "sha256": "26703034f78a45df46260690f622156cda7bb4e8880a3f2f783b05adc212d583",
+      "scope": "Original executed plot; data curves unmodified. Publication labels are applied in LaTeX."
+    },
+    {
+      "file": "paper/figures/current_results/prefinal/support_lastfm_source.png",
+      "notebook": "Копия_блокнота__algorithmic_improvements_colab_ipynb_.ipynb",
+      "cell": 14,
+      "output": 13,
+      "sha256": "99b187a349dd33fd74581c1c9de0b9371176c8b8de0b9b4e04ccc289f7df3d42",
+      "scope": "Original executed plot; data curves unmodified. Publication labels are applied in LaTeX."
+    },
+    {
+      "file": "algorithmic_selected_mixtures.csv",
+      "notebook": "Копия_блокнота__algorithmic_final_checks_colab_ipynb_.ipynb",
+      "cell": 8,
+      "output": 0,
+      "scope": "Selected validation specifications printed by the executed notebook; no new selection."
+    }
+  ]
 }

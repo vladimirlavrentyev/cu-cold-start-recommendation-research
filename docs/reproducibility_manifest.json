@@ -1,0 +1,69 @@
+{
+  "scope": "Technical companion for this manuscript revision. Current file hashes do not assert the exact historical code used in every Colab run.",
+  "repository": "https://github.com/vladimirlavrentyev/cu-cold-start-recommendation-research",
+  "before_editorial_revision": "a4f473aeea85070fed68e797bf7509c4246bbed3",
+  "author_tanp_reference": {
+    "repository": "https://github.com/IIEdm/TaNP",
+    "locally_available_upstream_commit": "994f2a2e305bbee8ce10cccbf158811600be49ff"
+  },
+  "data": {
+    "lastfm_archive_sha256": "fb8c36484f96bfd926c4a3d8a3ae1bc04c8be57a8971cf9d6bce90ebe5ca9c3c",
+    "movielens_official_zip_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "melu_feature_repository_commit": "f70c8ff91471193cd598bc241c6b0f22665f6375"
+  },
+  "lastfm_funnel": {
+    "raw_users": 1872,
+    "raw_eligible_history30_200": 354,
+    "split_users": [
+      1310,
+      187,
+      375
+    ],
+    "eligible_before_test_item_filter": [
+      248,
+      35,
+      71
+    ],
+    "test_interactions_removed": 32,
+    "eligible_after_filter": [
+      248,
+      35,
+      66
+    ]
+  },
+  "randomness": {
+    "main_user_split": 2020,
+    "clustering": [
+      2020,
+      2021,
+      2022
+    ],
+    "svd": 2020,
+    "additional_user_partitions": [
+      2030,
+      2031,
+      2032
+    ],
+    "inference_repeats_per_neural_checkpoint": 10,
+    "neural_training_seeds_main_table": [
+      2020
+    ],
+    "bootstrap_repeats": 2000
+  },
+  "selection": {
+    "neural": "validation NDCG@10",
+    "algorithmic_initial": "mean validation NDCG@10 over five support sizes, one initialization",
+    "algorithmic_refinement": "mean validation NDCG@10 over five support sizes and three clustering initializations"
+  },
+  "historical_runtime": "[ТРЕБУЕТ ПРОВЕРКИ] Import the original Colab protocol/run metadata to recover exact runtime package versions and per-run code hashes. Do not substitute the local editing environment.",
+  "source_files_current_sha256": {
+    "third_party/TaNP/TaNP.py": "5ec8be17a0bbe4d3e96ef48c721bf3f2c78deeb436f18f06cc9619f6ddaaef92",
+    "third_party/TaNP/embeddings_TaNP.py": "b82e06ecec3b4bdb052fcc7e560910108e40a3ee22bf86c7ba7678cce32a9e70",
+    "third_party/TaNP/utils/loader.py": "db57c1c75d58c3f9bbc372db6455fbe0b12d68dbb078b563f7bb2ea10d3570d7",
+    "src/cold_start_research/fanp.py": "fb83d6ecc9ae6776563473ffc8138acde0e6ad3a9d35882e85df830ba9eb1c5a",
+    "src/cold_start_research/fanp_data.py": "2b073f62a731f10d43fc609b39d272ab186d5f860d411b985a37260d527ea5bb",
+    "src/cold_start_research/algorithmic_groups.py": "d8d8aaa8cd84a9caed6c59ddabb85c839fc9823c3a678a7ce4d79f59173b86c0",
+    "src/cold_start_research/algorithmic_improvements.py": "921403c3e5019fc0cb9c58df3ccfa5b728579919080513eddaee53ba6d0ac2e0",
+    "src/cold_start_research/algorithmic_final_checks.py": "3d35f687566a37ce8a1e64b45b23c7cec203af701d81a203f0d1c5fe05d367b1"
+  }
+}
