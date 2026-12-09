@@ -1,0 +1,25 @@
+{
+  "protocol": "algorithmic_final_checks_v3",
+  "datasets": ["lastfm", "movielens"],
+  "support_sizes": [1, 3, 5, 10, 20],
+  "support_seed": 2020,
+  "clustering_seeds": [2020, 2021, 2022],
+  "svd_seed": 2020,
+  "svd_dim": 16,
+  "factorial_groups_movielens": [40, 80, 120],
+  "factorial_smoothing": [1.0, 10.0],
+  "group_weights": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "schedule_scales": [1, 3, 5, 10, 20],
+  "bootstrap_repeats": 2000,
+  "practical_delta": 0.01,
+  "robustness_seeds": [2030, 2031, 2032],
+  "robustness_train_fraction": 0.7,
+  "robustness_validation_fraction": 0.1,
+  "notes": [
+    "V2 component specifications and schedules are frozen. Equal mixing grids are used for every ablation pair.",
+    "Mean validation NDCG10 gives equal weight to support sizes and clustering seeds. No new test-based choice.",
+    "The MovieLens K-by-smoothing factorial is validation-only; only its validation-selected configuration is additionally tested.",
+    "Robustness refits statistics/SVD/groups/kNN on each new train, freezes main weights, and remains conditional on the previously selected eligible pool.",
+    "Pointwise bootstrap CIs are conditional and not corrected for multiple comparisons; the historical test is explored."
+  ]
+}
