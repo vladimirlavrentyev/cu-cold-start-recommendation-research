@@ -3,3 +3,8 @@ numpy>=1.24,<2
 pandas>=2.0,<3
 tqdm>=4.66,<5
 matplotlib>=3.7,<4
+
+# CPU algorithmic recommendation study
+scipy>=1.13,<1.16
+scikit-learn==1.6.1
+threadpoolctl>=3.1,<4

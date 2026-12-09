@@ -1,0 +1,7 @@
+# Colab already includes PyTorch, needed only to load the saved TaNP episodes.
+numpy>=1.26,<3
+scipy>=1.13,<1.16
+scikit-learn==1.6.1
+pandas>=2.0,<3
+matplotlib>=3.7,<4
+threadpoolctl>=3.1,<4

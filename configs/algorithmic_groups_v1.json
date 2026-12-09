@@ -1,0 +1,71 @@
+{
+  "protocol": "algorithmic_groups_v1",
+  "datasets": [
+    "lastfm",
+    "movielens"
+  ],
+  "support_sizes": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "support_seed": 2020,
+  "search_seed": 2020,
+  "clustering_seeds": [
+    2020,
+    2021,
+    2022
+  ],
+  "svd_dim": 16,
+  "selection_metric": "mean_validation_ndcg10_across_support_sizes",
+  "n_groups": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    40
+  ],
+  "distances": [
+    "euclidean",
+    "cosine"
+  ],
+  "temperatures": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "group_smoothing": [
+    1.0,
+    10.0,
+    50.0
+  ],
+  "alphas": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "base_smoothing": [
+    1.0,
+    10.0,
+    50.0
+  ],
+  "knn_neighbors": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "bootstrap_repeats": 2000,
+  "practical_delta": 0.01,
+  "save_support20_predictions": true,
+  "notes": [
+    "All parameters and centroid construction use training users only. Validation selects methods; test is evaluated after selection lock.",
+    "Coordinate/staged search is explicit and bounded, not an exhaustive claim of a globally optimal clustering.",
+    "The historical test has been explored earlier. Confidence intervals are conditional on fixed data and chosen seeds.",
+    "LastFM archive negatives are sampled labels, not established genuine dislikes. Group frequency scores are not calibrated probabilities; no probability RMSE is reported.",
+    "Paper-reference closeness is descriptive and never used as a selection criterion."
+  ]
+}
