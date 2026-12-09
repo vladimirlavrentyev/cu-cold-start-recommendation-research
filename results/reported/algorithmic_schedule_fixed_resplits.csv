@@ -1,0 +1,7 @@
+dataset,support_size,resplit_seed,method,reference,delta_pp,ci95_low_pp,ci95_high_pp,seed_sd_delta_pp,users,helped_over_1pp_percent,harmed_over_1pp_percent,scope
+lastfm,20,2030,hybrid_schedule,hybrid_fixed,-0.174641,-0.431196,0.058791,3.155006e-02,71,1.408451,5.633803,"Conditional, pointwise paired user bootstrap; ..."
+lastfm,20,2031,hybrid_schedule,hybrid_fixed,-0.166346,-0.401842,-0.014936,3.180080e-02,71,0.000000,5.633803,"Conditional, pointwise paired user bootstrap; ..."
+lastfm,20,2032,hybrid_schedule,hybrid_fixed,-0.137411,-0.276445,-0.024134,5.688599e-02,71,0.000000,4.225352,"Conditional, pointwise paired user bootstrap; ..."
+movielens,20,2030,hybrid_schedule,hybrid_fixed,0.578737,0.247086,0.933858,1.062297e-16,633,39.178515,29.699842,"Conditional, pointwise paired user bootstrap; ..."
+movielens,20,2031,hybrid_schedule,hybrid_fixed,0.194167,-0.121264,0.494201,1.441781e-02,633,37.124803,34.281201,"Conditional, pointwise paired user bootstrap; ..."
+movielens,20,2032,hybrid_schedule,hybrid_fixed,0.037825,-0.299133,0.347441,8.486938e-02,633,32.701422,34.755134,"Conditional, pointwise paired user bootstrap; ..."

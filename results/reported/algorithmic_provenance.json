@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "extraction": "Saved HTML DataFrame tables from executed user notebooks; displayed decimal precision retained. No synthetic data and no new training.",
+  "limitations": "Full per-user predictions and bundles were not attached; aggregate confidence intervals cannot be recomputed from these tables. Original notebooks remain local.",
+  "notebooks": [
+    {
+      "name": "Копия_блокнота__algorithmic_improvements_colab_ipynb_.ipynb",
+      "sha256": "77c48be00b7b7e5d3b516f0d02713664d4ec6f578caea47a612076a3c47c4c94"
+    },
+    {
+      "name": "Копия_блокнота__algorithmic_final_checks_colab_ipynb_.ipynb",
+      "sha256": "a532db86cf3d93f588a529f4bab48a80623186abbf93d4368cb76f87981ff100"
+    },
+    {
+      "name": "Копия_блокнота__algorithmic_groups_colab_ipynb_.ipynb",
+      "sha256": "a6eb545e7e9d92a108b293d354e5fa698a37fd3b40a5176364a6356d224d4979"
+    }
+  ],
+  "tables": [
+    {
+      "file": "episode_composition.csv",
+      "notebook": "groups_tables",
+      "cell": 6,
+      "output": 1
+    },
+    {
+      "file": "neural_paper_tables.csv",
+      "notebook": "groups_tables",
+      "cell": 6,
+      "output": 3
+    },
+    {
+      "file": "group_factorial_validation.csv",
+      "notebook": "final_tables",
+      "cell": 8,
+      "output": 1
+    },
+    {
+      "file": "algorithmic_main_support20.csv",
+      "notebook": "final_tables",
+      "cell": 14,
+      "output": 1
+    },
+    {
+      "file": "algorithmic_contrasts_support20.csv",
+      "notebook": "final_tables",
+      "cell": 14,
+      "output": 3
+    },
+    {
+      "file": "algorithmic_robustness_support20.csv",
+      "notebook": "final_tables",
+      "cell": 14,
+      "output": 5
+    },
+    {
+      "file": "algorithmic_schedule_fixed.csv",
+      "notebook": "final_tables",
+      "cell": 6,
+      "output": 1
+    },
+    {
+      "file": "algorithmic_schedule_fixed_resplits.csv",
+      "notebook": "final_tables",
+      "cell": 6,
+      "output": 3
+    },
+    {
+      "file": "algorithmic_component_contrasts_support20.csv",
+      "notebook": "improvements_tables",
+      "cell": 14,
+      "output": 5
+    }
+  ],
+  "additional_conversation_evidence": {
+    "lastfm_fixed_support_percent.csv": "Previously supplied user output: selected epoch 146, archive episodes 248/35/66, TaNP vs popularity nine-metric table. Two-decimal percentage precision. No new evaluation."
+  }
+}

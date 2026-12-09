@@ -1,0 +1,7 @@
+dataset,split,users,support_min,support_max,query_min,query_max,support_positive,support_zero,query_positive,query_zero
+lastfm,training,248,20,20,10,36,2480,2480,1772,1772
+lastfm,validation,35,20,20,10,24,345,355,256,246
+lastfm,testing,66,20,20,10,28,660,660,469,470
+movielens,training,2190,20,20,20,180,28141,0,107797,0
+movielens,validation,313,20,20,20,180,4013,0,16162,0
+movielens,testing,656,20,20,20,180,8353,0,32286,0

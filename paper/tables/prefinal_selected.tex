@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Конфигурации компонентов, выбранные по валидации.}\label{tab:selected}
+\begin{tabularx}{\textwidth}{@{}lXrrrrX@{}}
+\toprule
+Набор & Профиль & $k$ & $\lambda$ & $\tau$ & $h$ & Вес группы \\
+\midrule
+MovieLens & Отклонения рейтинга, SVD & 120 & 1 & 1 & 20 & Постоянный: 0.75; переменный: $10/(10+n)$ \\
+LastFM & Положительные события, SVD & 15 & 1 & 1 & 3 & Постоянный: 0.75; переменный: $n/(1+n)$ \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{minipage}{\textwidth}\footnotesize Общая размерность представлений --- 16. Для MovieLens $\lambda_0=10$, для сходства объектов $\eta=10$. SVD --- усечённое сингулярное разложение.\end{minipage}
+\end{table}

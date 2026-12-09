@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Состав фиксированных эпизодов после подготовки.}\label{tab:datasets}
+\begin{tabularx}{\textwidth}{@{}llrrr@{}}
+\toprule
+Набор & Часть & Пользователи & $|S_i|$ & $|Q_i|$ \\
+\midrule
+MovieLens & Обучение & 2190 & 20 & 20--180 \\
+MovieLens & Валидация & 313 & 20 & 20--180 \\
+MovieLens & Тест & 656 & 20 & 20--180 \\
+LastFM & Обучение & 248 & 20 & 10--36 \\
+LastFM & Валидация & 35 & 20 & 10--24 \\
+LastFM & Тест & 66 & 20 & 10--28 \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{minipage}{\textwidth}\footnotesize Границы общей истории: MovieLens 40--200, LastFM 30--200. На LastFM нули --- заранее сформированные отрицательные примеры.\end{minipage}
+\end{table}

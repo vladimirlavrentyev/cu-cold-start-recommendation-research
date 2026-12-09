@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Опубликованные ориентиры и полученные нейронные результаты при истории 20.}\label{tab:neural}
+\begin{tabularx}{\textwidth}{@{}llXrrr@{}}
+\toprule
+Набор & Метод & Источник & $P^*@5$ & NDCG@10 & $MAP^*@10$ \\
+\midrule
+MovieLens & TaNP & Статья & 60.12 & 75.53 & 51.56 \\
+MovieLens & FANP & Статья & 60.92 & 77.85 & 52.79 \\
+MovieLens & FANP-M & Статья & 61.16 & 77.93 & 52.34 \\
+MovieLens & TaNP & Воспроизведение & 57.64 & 73.46 & 45.60 \\
+MovieLens & FANP & Наши данные & 57.77 & 73.73 & 45.96 \\
+MovieLens & FANP-M & Наши данные & 57.32 & 73.44 & 45.78 \\
+MovieLens & Средний рейтинг & Наши данные & 57.93 & 73.98 & 46.41 \\
+LastFM & TaNP & Статья & 76.36 & 82.10 & 85.94 \\
+LastFM & FANP & Статья & 77.53 & 82.60 & 86.83 \\
+LastFM & FANP-M & Статья & 77.01 & 82.18 & 87.32 \\
+LastFM & TaNP & Фиксированная история & 69.48 & 78.89 & 83.59 \\
+LastFM & FANP & Наши данные & 66.55 & 75.91 & 83.54 \\
+LastFM & FANP-M & Наши данные & 65.73 & 75.27 & 82.58 \\
+LastFM & Популярность & Наши данные & 75.76 & 82.12 & 85.66 \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{minipage}{\textwidth}\footnotesize Метрики в процентах. Статьи: TaNP~\citep{lin2021tanp}, FANP/FANP-M~\citep{lin2024fanp}. Значения статей не означают совпадения исходных разбиений. Собственные сети: одно обучение и десять повторов вероятностного вывода; LastFM TaNP здесь --- согласованный вариант с фиксированной историей.\end{minipage}
+\end{table}
