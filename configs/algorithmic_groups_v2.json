@@ -1,0 +1,27 @@
+{
+  "protocol": "algorithmic_groups_v2",
+  "datasets": ["lastfm", "movielens"],
+  "support_sizes": [1, 3, 5, 10, 20],
+  "support_seed": 2020,
+  "clustering_seeds": [2020, 2021, 2022],
+  "svd_seed": 2020,
+  "svd_dim": 16,
+  "groups": {"lastfm": [5, 8, 10, 12, 15, 20], "movielens": [20, 40, 60, 80, 120]},
+  "smoothing": [1.0, 10.0, 50.0],
+  "temperatures": [0.5, 1.0, 2.0],
+  "knn_neighbors": [3, 5, 10, 20],
+  "group_weights": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "schedule_scales": [1, 3, 5, 10, 20],
+  "bootstrap_repeats": 2000,
+  "practical_delta": 0.01,
+  "robustness_seeds": [2030, 2031, 2032],
+  "robustness_train_fraction": 0.7,
+  "robustness_validation_fraction": 0.1,
+  "notes": [
+    "Select by mean validation NDCG10 over fixed support sizes and three clustering initializations.",
+    "Hybrid uses per-query percentile ranks with averaged ties; this uses candidate scores but never query labels. No hybrid rating RMSE.",
+    "Support-specific weights are a flexible diagnostic and can overfit small validation sets.",
+    "Robustness reassigns the fixed eligible user pool to train/validation/test; this is not the original raw preprocessing protocol or an independent unseen dataset. SVD and statistics are refit on each new train only.",
+    "The historical test is already explored. All reported intervals are conditional, pointwise user bootstrap."
+  ]
+}
