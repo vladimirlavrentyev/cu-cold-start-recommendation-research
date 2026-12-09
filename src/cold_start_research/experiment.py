@@ -70,6 +70,29 @@ def build_training_command(
     return command
 
 
+def archive_unstarted_run(run_dir: Path) -> Path:
+    """Preserve a directory created before training produced any progress."""
+    weights = list(run_dir.glob("*.pt"))
+    logs = list(run_dir.glob("*.validation.log")) + list(run_dir.glob("*.log"))
+    has_progress = any(
+        line.strip() and line.lstrip()[0].isdigit()
+        for path in set(logs)
+        for line in path.read_text(encoding="utf-8").splitlines()
+    )
+    if weights or has_progress:
+        raise FileNotFoundError(
+            f"В каталоге {run_dir} нет полного checkpoint для возобновления, "
+            "но есть веса или записи обучения. Автоматический перезапуск запрещён. "
+            "Сохраните каталог отдельно перед явным запуском с нуля."
+        )
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup = run_dir.with_name(run_dir.name + ".unstarted_" + stamp)
+    run_dir.rename(backup)
+    print(f"Запуск не создал checkpoint или эпох. Каталог сохранён: {backup}. "
+          "Обучение начинается с эпохи 0.", flush=True)
+    return backup
+
+
 def run_training(
     config: ExperimentConfig,
     project_root: Path,
@@ -100,9 +123,7 @@ def run_training(
         and not checkpoint_path.exists()
         and not model_path.exists()
     ):
-        raise FileNotFoundError(
-            f"В каталоге {run_dir} нет checkpoint для возобновления."
-        )
+        archive_unstarted_run(run_dir)
 
     run_dir.mkdir(parents=True, exist_ok=resume)
     metadata_path = run_dir / "run_metadata.json"
