@@ -40,7 +40,7 @@ for ds in ['movielens','lastfm']:
   if r['dataset']==ds and r['model'] in ['FANP','FANP-M','Mean rating' if ds=='movielens' else 'Popularity']:
    label='Средний рейтинг' if r['model']=='Mean rating' else 'Популярность' if r['model']=='Popularity' else r['model']
    rows.append([DS[ds],label,'Наши данные',*[number(100*float(r[k])) for k in ['precision5','ndcg10','map10']]])
-table('neural','Опубликованные ориентиры и полученные нейронные результаты при истории 20.','tab:neural','llXrrr',['Набор','Метод','Источник','$P^*@5$','NDCG@10','$MAP^*@10$'],rows,'Метрики в процентах. Статьи: TaNP~\\citep{lin2021tanp}, FANP/FANP-M~\\citep{lin2024fanp}. Значения статей не означают совпадения исходных разбиений. Собственные сети: одно обучение и десять повторов вероятностного вывода; LastFM TaNP здесь --- согласованный вариант с фиксированной историей.')
+table('neural','Опубликованные ориентиры и полученные нейронные результаты при истории 20.','tab:neural','llXrrr',['Набор','Метод','Источник','$P^*@5$','NDCG@10','$MAP^*@10$'],rows,'Метрики в процентах. Статьи: TaNP~\\citep{lin2021tanp}, FANP/FANP-M~\\citep{lin2024fanp}. Собственные сети: одно обучение и десять повторов вероятностного вывода; LastFM TaNP здесь --- согласованный вариант с фиксированной историей.')
 table('selected','Конфигурации компонентов, выбранные по валидации.','tab:selected','lXrrrrX',['Набор','Профиль','$k$','$\\lambda$','$\\tau$','$h$','Вес группы'],[
  ['MovieLens','Отклонения рейтинга, SVD',120,1,1,20,'Постоянный: 0.75; переменный: $10/(10+n)$'],['LastFM','Положительные события, SVD',15,1,1,3,'Постоянный: 0.75; переменный: $n/(1+n)$']], 'Общая размерность представлений --- 16. Для MovieLens $\\lambda_0=10$, для сходства объектов $\\eta=10$. SVD --- усечённое сингулярное разложение.')
 main=read('algorithmic_main_support20')
@@ -60,14 +60,14 @@ selected=[('movielens','v2_schedule','knn','Г+С(д) $-$ С'),('movielens','v2_
 rows=[]
 for ds,m,r,label in selected:
  x=contrast(ds,m,r);rows.append([DS[ds],label,signed(x['delta_pp']),f"[{signed(x['ci95_low_pp'])}; {signed(x['ci95_high_pp'])}]"])
-table('contrasts','Парные эффекты при истории 20 на основном разбиении.','tab:contrasts','lXrr',['Набор','Сравнение','$\\Delta$, п.п.','95\\%-интервал'],rows,'Г --- группы; С --- соседство; О --- общая статистика; У --- сглаженная общая статистика; (п) --- постоянный вес; (д) --- вес от длины истории. Веса всех смесей выбраны по одинаковой валидационной сетке. Интервалы условны и точечны.')
+table('contrasts','Парные эффекты при истории 20 на основном разбиении.','tab:contrasts','lXrr',['Набор','Сравнение','$\\Delta$, п.п.','95\\%-интервал'],rows,'Г --- группы; С --- соседство; О --- общая статистика; У --- сглаженная общая статистика; (п) --- постоянный вес; (д) --- вес от длины истории. Веса всех смесей выбраны по одинаковой валидационной сетке. Интервалы получены парным bootstrap пользователей; границы интерпретации описаны в разделе~\\ref{sec:limitations}.')
 robust=read('algorithmic_robustness_support20')
 robsel=[('movielens','v2_schedule','knn','Г+С(д) $-$ С'),('movielens','group_knn_schedule','global_knn_schedule','Г+С(д) $-$ О+С(д)'),('movielens','group_knn_schedule','smoothed_knn_schedule','Г+С(д) $-$ У+С(д)'),('movielens','group_knn_fixed','smoothed_knn_fixed','Г+С(п) $-$ У+С(п)'),('movielens','v2_schedule','v2_fixed','Г+С(д) $-$ Г+С(п)'),('lastfm','group_knn_fixed','global_knn_fixed','Г+С(п) $-$ О+С(п)'),('lastfm','v2_schedule','knn','Г+С(д) $-$ С'),('lastfm','v2_schedule','v2_fixed','Г+С(д) $-$ Г+С(п)')]
 rows=[]
 for ds,m,r,label in robsel:
  x=next(x for x in robust if x['dataset']==ds and x['method']==m and x['reference']==r)
  rows.append([DS[ds],label,signed(x['mean_delta_pp']),number(x['split_sd_pp'],3),x['positive_splits']+'/3'])
-table('robustness','Парные эффекты на трёх дополнительных разбиениях, история 20.','tab:robustness','lXrrr',['Набор','Сравнение','Среднее, п.п.','SD, п.п.','$\\Delta>0$'],rows,'Параметры и веса фиксированы по основному разбиению. Последняя колонка --- число разбиений с положительной средней разностью; она не является числом статистически значимых результатов.')
+table('robustness','Парные эффекты на трёх дополнительных разбиениях, история 20.','tab:robustness','lXrrr',['Набор','Сравнение','Среднее, п.п.','SD, п.п.','$\\Delta>0$'],rows,'Параметры и веса фиксированы по основному разбиению. Последняя колонка --- число разбиений с положительной средней разностью.')
 factor=read('group_factorial_validation');rows=[]
 for r in factor:rows.append([r['K'],number(r['smoothing'],0),number(100*float(r['validation_score']),3),number(100*float(r['clustering_seed_sd']),3),r['smallest_group']+'--'+r['largest_group']])
 table('factorial','Раздельное варьирование числа групп и сглаживания MovieLens.','tab:factorial','rrrrr',['$k$','$\\lambda$','NDCG@10, \\%','SD, п.п.','Размер группы'],rows,'Метрика усреднена по валидационным пользователям, пяти размерам истории и трём инициализациям. Размеры групп относятся к сохранённой диагностике выбранного разбиения.')
