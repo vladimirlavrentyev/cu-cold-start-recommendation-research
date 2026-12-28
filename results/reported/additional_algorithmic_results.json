@@ -1,0 +1,509 @@
+{
+  "baseline_gain": [
+    {
+      "dataset": "movielens",
+      "support_size": 1,
+      "mean_pp": 0.42464383225279606,
+      "ci_low_pp": 0.011874642683974184,
+      "ci_high_pp": 0.8409622657272964
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 3,
+      "mean_pp": 0.842849003330263,
+      "ci_low_pp": 0.34559223388314264,
+      "ci_high_pp": 1.2834431366531704
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 5,
+      "mean_pp": 0.9073110259967856,
+      "ci_low_pp": 0.3929517900833118,
+      "ci_high_pp": 1.3987007132091254
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 10,
+      "mean_pp": 1.2926844630544747,
+      "ci_low_pp": 0.7697567332930738,
+      "ci_high_pp": 1.8302616964636942
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 20,
+      "mean_pp": 1.9912447913957003,
+      "ci_low_pp": 1.4407249602166512,
+      "ci_high_pp": 2.502215370125561
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 1,
+      "mean_pp": -0.45685356665888277,
+      "ci_low_pp": -1.6639023106884463,
+      "ci_high_pp": 0.9117718798042457
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 3,
+      "mean_pp": 1.2342396396758468,
+      "ci_low_pp": -0.23164025804592123,
+      "ci_high_pp": 2.7440616414173418
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 5,
+      "mean_pp": 1.6899082978755267,
+      "ci_low_pp": 0.13544115974119786,
+      "ci_high_pp": 3.188593815171031
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 10,
+      "mean_pp": 2.013513440727198,
+      "ci_low_pp": 0.5634136650348022,
+      "ci_high_pp": 3.545847912305941
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 20,
+      "mean_pp": 2.5502857973795794,
+      "ci_low_pp": 1.1468671971402458,
+      "ci_high_pp": 4.091230015524543
+    }
+  ],
+  "weight_grid": {
+    "movielens": [
+      {
+        "mode": "constant",
+        "parameter": 0.0,
+        "ndcg10_pct": 72.24982995370914
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.25,
+        "ndcg10_pct": 73.98218231937624
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.5,
+        "ndcg10_pct": 74.5119637602892
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.75,
+        "ndcg10_pct": 74.6505735650286
+      },
+      {
+        "mode": "constant",
+        "parameter": 1.0,
+        "ndcg10_pct": 74.56906151150577
+      },
+      {
+        "mode": "short_group",
+        "parameter": 1.0,
+        "ndcg10_pct": 73.86881951089765
+      },
+      {
+        "mode": "long_group",
+        "parameter": 1.0,
+        "ndcg10_pct": 74.50263631564754
+      },
+      {
+        "mode": "short_group",
+        "parameter": 3.0,
+        "ndcg10_pct": 74.4501280213402
+      },
+      {
+        "mode": "long_group",
+        "parameter": 3.0,
+        "ndcg10_pct": 74.24811340032879
+      },
+      {
+        "mode": "short_group",
+        "parameter": 5.0,
+        "ndcg10_pct": 74.61363483173483
+      },
+      {
+        "mode": "long_group",
+        "parameter": 5.0,
+        "ndcg10_pct": 74.05948899356471
+      },
+      {
+        "mode": "short_group",
+        "parameter": 10.0,
+        "ndcg10_pct": 74.7638571683586
+      },
+      {
+        "mode": "long_group",
+        "parameter": 10.0,
+        "ndcg10_pct": 73.81893291759155
+      },
+      {
+        "mode": "short_group",
+        "parameter": 20.0,
+        "ndcg10_pct": 74.73848499447392
+      },
+      {
+        "mode": "long_group",
+        "parameter": 20.0,
+        "ndcg10_pct": 73.47399797601707
+      }
+    ],
+    "lastfm": [
+      {
+        "mode": "constant",
+        "parameter": 0.0,
+        "ndcg10_pct": 85.22921014636505
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.25,
+        "ndcg10_pct": 85.13091737831753
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.5,
+        "ndcg10_pct": 85.47934976563346
+      },
+      {
+        "mode": "constant",
+        "parameter": 0.75,
+        "ndcg10_pct": 85.79320031573945
+      },
+      {
+        "mode": "constant",
+        "parameter": 1.0,
+        "ndcg10_pct": 85.76863979151045
+      },
+      {
+        "mode": "short_group",
+        "parameter": 1.0,
+        "ndcg10_pct": 85.12891222665834
+      },
+      {
+        "mode": "long_group",
+        "parameter": 1.0,
+        "ndcg10_pct": 85.772070977274
+      },
+      {
+        "mode": "short_group",
+        "parameter": 3.0,
+        "ndcg10_pct": 85.27909873604696
+      },
+      {
+        "mode": "long_group",
+        "parameter": 3.0,
+        "ndcg10_pct": 85.75149180858332
+      },
+      {
+        "mode": "short_group",
+        "parameter": 5.0,
+        "ndcg10_pct": 85.5188404505698
+      },
+      {
+        "mode": "long_group",
+        "parameter": 5.0,
+        "ndcg10_pct": 85.59356069363007
+      },
+      {
+        "mode": "short_group",
+        "parameter": 10.0,
+        "ndcg10_pct": 85.56703473527672
+      },
+      {
+        "mode": "long_group",
+        "parameter": 10.0,
+        "ndcg10_pct": 85.41822175891201
+      },
+      {
+        "mode": "short_group",
+        "parameter": 20.0,
+        "ndcg10_pct": 85.60785702710271
+      },
+      {
+        "mode": "long_group",
+        "parameter": 20.0,
+        "ndcg10_pct": 85.35321355447503
+      }
+    ]
+  },
+  "user_effects": [
+    {
+      "threshold_pp": 0.5,
+      "users": 656,
+      "helped": 202,
+      "harmed": 157
+    },
+    {
+      "threshold_pp": 1,
+      "users": 656,
+      "helped": 150,
+      "harmed": 120
+    },
+    {
+      "threshold_pp": 2,
+      "users": 656,
+      "helped": 100,
+      "harmed": 64
+    }
+  ],
+  "top10_contributions": {
+    "harmed": [
+      2.041,
+      -3.911,
+      -0.778
+    ],
+    "neutral": [
+      1.584,
+      -1.616,
+      0.077
+    ],
+    "helped": [
+      4.483,
+      -2.377,
+      1.049
+    ]
+  },
+  "rarity_effects": [
+    {
+      "dataset": "lastfm",
+      "support_size": 1,
+      "variant": "uniform",
+      "mean_pp": 0.34575474604905393,
+      "ci_low_pp": -0.24847631054305835,
+      "ci_high_pp": 0.9713638459380889
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 1,
+      "variant": "all_observed_idf",
+      "mean_pp": 0.32541281589917137,
+      "ci_low_pp": -0.2952698905047036,
+      "ci_high_pp": 1.0163626826635337
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 1,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.36464734423896217,
+      "ci_low_pp": -0.11027706678356432,
+      "ci_high_pp": 0.8820782060546468
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 3,
+      "variant": "uniform",
+      "mean_pp": -0.5622961811120216,
+      "ci_low_pp": -1.504479480689135,
+      "ci_high_pp": 0.29179135976946774
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 3,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.23008753692429937,
+      "ci_low_pp": -0.767600508359598,
+      "ci_high_pp": 0.33490960513783913
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 3,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": -0.17341924078238324,
+      "ci_low_pp": -0.7418008600873817,
+      "ci_high_pp": 0.4234930104531328
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 5,
+      "variant": "uniform",
+      "mean_pp": -0.6331187456910773,
+      "ci_low_pp": -1.4543711525383807,
+      "ci_high_pp": 0.030719728716589813
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 5,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.22354727121857706,
+      "ci_low_pp": -0.8237790975773771,
+      "ci_high_pp": 0.4973104059458559
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 5,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.07393051513296582,
+      "ci_low_pp": -0.6297173135905448,
+      "ci_high_pp": 0.8958087319607406
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 10,
+      "variant": "uniform",
+      "mean_pp": -0.39971778301642075,
+      "ci_low_pp": -1.043197376504826,
+      "ci_high_pp": 0.25143128587489044
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 10,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.2353578430860643,
+      "ci_low_pp": -0.6977012173569745,
+      "ci_high_pp": 0.24416324967241357
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 10,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": -0.26690539349062287,
+      "ci_low_pp": -0.6523973194837207,
+      "ci_high_pp": 0.06922280005980319
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 20,
+      "variant": "uniform",
+      "mean_pp": -1.5055132610982236,
+      "ci_low_pp": -2.590145050514336,
+      "ci_high_pp": -0.574070749792668
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 20,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.47745835662131064,
+      "ci_low_pp": -1.2670988532979182,
+      "ci_high_pp": 0.2317148213278149
+    },
+    {
+      "dataset": "lastfm",
+      "support_size": 20,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": -0.5006628269917612,
+      "ci_low_pp": -1.2691647226996197,
+      "ci_high_pp": 0.1533293535305478
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 1,
+      "variant": "uniform",
+      "mean_pp": -0.08854368917618266,
+      "ci_low_pp": -0.4179362898031645,
+      "ci_high_pp": 0.20663511419056416
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 1,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.24069972095931985,
+      "ci_low_pp": -0.5178408382606855,
+      "ci_high_pp": 0.0013683638778225985
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 1,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.013319351698879997,
+      "ci_low_pp": -0.2800043466044891,
+      "ci_high_pp": 0.27985444998639347
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 3,
+      "variant": "uniform",
+      "mean_pp": -0.07968874741059888,
+      "ci_low_pp": -0.34465468583461006,
+      "ci_high_pp": 0.19411167006340374
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 3,
+      "variant": "all_observed_idf",
+      "mean_pp": -0.20963190027971335,
+      "ci_low_pp": -0.43916211634368746,
+      "ci_high_pp": -0.0030712547043624987
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 3,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.020409740283866964,
+      "ci_low_pp": -0.20345078511738413,
+      "ci_high_pp": 0.24092614285858893
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 5,
+      "variant": "uniform",
+      "mean_pp": 0.08841784387503707,
+      "ci_low_pp": -0.1620727253997751,
+      "ci_high_pp": 0.333861121781158
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 5,
+      "variant": "all_observed_idf",
+      "mean_pp": 0.14549489751840874,
+      "ci_low_pp": -0.0675280956551155,
+      "ci_high_pp": 0.3496989881488582
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 5,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.1781986059076907,
+      "ci_low_pp": -0.02933654983265521,
+      "ci_high_pp": 0.3933120950240305
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 10,
+      "variant": "uniform",
+      "mean_pp": 0.0019117734837271019,
+      "ci_low_pp": -0.20377246215127715,
+      "ci_high_pp": 0.2121539687769143
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 10,
+      "variant": "all_observed_idf",
+      "mean_pp": 0.06486316202250492,
+      "ci_low_pp": -0.09554168117754332,
+      "ci_high_pp": 0.21144927125971869
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 10,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.19826242928366103,
+      "ci_low_pp": 0.0258370771776777,
+      "ci_high_pp": 0.3677786251787354
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 20,
+      "variant": "uniform",
+      "mean_pp": -0.053633445120206416,
+      "ci_low_pp": -0.2161270117863389,
+      "ci_high_pp": 0.11173094819981004
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 20,
+      "variant": "all_observed_idf",
+      "mean_pp": 0.019273021768393222,
+      "ci_low_pp": -0.12082231218860598,
+      "ci_high_pp": 0.1599251132644486
+    },
+    {
+      "dataset": "movielens",
+      "support_size": 20,
+      "variant": "sqrt_positive_idf",
+      "mean_pp": 0.09460633711467974,
+      "ci_low_pp": -0.04769198551209796,
+      "ci_high_pp": 0.24270991685751822
+    }
+  ]
+}

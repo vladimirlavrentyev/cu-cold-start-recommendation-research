@@ -8,6 +8,7 @@ else
   paper_python=python3
 fi
 "$paper_python" scripts/render_prefinal_results.py
+"$paper_python" scripts/render_additional_results.py
 if command -v latexmk >/dev/null 2>&1; then
   paper_latexmk="$(command -v latexmk)"
 elif [[ -x /Library/TeX/texbin/latexmk ]]; then
